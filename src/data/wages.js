@@ -28,6 +28,9 @@ const HOSPITAL = {
   sweeper: { label: 'Sweeper, sanitary worker, ward boy, attender', z: add([10327, 9954, 9594], DA.hospital) },
   housekeeper: { label: 'Housekeeper or maid, kitchen assistant', z: add([10550, 10154, 9773], DA.hospital) },
   reception: { label: 'Receptionist, front office assistant', z: add([11087, 10671, 10271], DA.hospital) },
+  nurse: { label: 'Staff nurse (registered)', z: add([13903, 13382, 12880], DA.hospital) },
+  anm: { label: 'ANM registered nurse', z: add([13392, 12890, 12407], DA.hospital) },
+  assistant: { label: 'Nursing assistant', z: add([11087, 10671, 10271], DA.hospital) },
 };
 // Employer cost on top of a wage that is all basic + DA.
 const DUES = [['Employer PF', 0.12, '12%'], ['EDLI and PF admin charges', 0.01, '1%'], ['Employer ESI', 0.0325, '3.25%'], ['Bonus, minimum', 0.0833, '8.33%'], ['Gratuity provision', 0.0481, '4.81%']];

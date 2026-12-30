@@ -44,25 +44,25 @@ Lifeline has a real office that clients can visit, and it serves clients elsewhe
 - [ ] The far districts (Coimbatore, Tiruppur, Erode, Salem, Namakkal, Karur, Madurai, Dindigul, Tiruchirappalli, Thanjavur, Tirunelveli, Kanniyakumari for Nagercoil, Thoothukudi, Krishnagiri for Hosur) are served by the website city pages, not by the profile. Map results outside Chennai favour agencies with a local office. Adding far districts to the service area will not change that.
 - [ ] If the owner still wants all districts listed, Google allows up to 20 service areas. It does no harm, but expect no Maps ranking gain there.
 
-### 1.4 Services: one per industry
-Add these under Services (Edit services). Each description is under 300 characters. Hiring models (permanent placement, contract staffing, bulk hiring) can also be added as separate services.
+### 1.4 Services
+Scope set by the owner on 30 Dec 2026: contract and bulk supply of the listed roles only. Add these under Services (Edit services). Each description is under 300 characters. Do not add security guards until the PSARA licence number is confirmed.
 
 | Service | Description |
 |---|---|
-| Staff for IT companies | Permanent and contract hiring of support staff for IT companies: front office, admin, data entry, helpdesk and housekeeping. Share the role, headcount and joining date, and we send suitable profiles. |
-| Staff for BPOs and call centres | Telecallers, voice and non-voice process staff and team leaders for BPOs and call centres in Chennai and Tamil Nadu. Day, night and rotational shifts. Contract staffing or permanent placement. |
-| Office staff | Receptionists, office assistants, admin executives, accounts assistants, data entry operators and office housekeeping staff for companies, firms and institutions. Permanent or contract. |
-| Manufacturing manpower | Helpers, machine operators, packers, loaders and quality checkers for factories in Chennai, Sriperumbudur, Oragadam and across Tamil Nadu. Contract staffing and bulk hiring for shift-based work. |
-| Automobile plant staff | Assembly line workers, machine operators, ITI-qualified technicians and helpers for automobile and auto-component plants. Contract staffing, permanent placement and bulk hiring. |
-| Pharma manpower | Production and packing staff, warehouse staff, and documentation and QC support staff for pharma units in Tamil Nadu. Tell us the qualification each role needs, such as B.Sc or D.Pharm. |
-| Textile and garment staff | Tailors, checkers, ironing staff, packers and helpers for textile mills and garment units, including Tiruppur, Coimbatore and Erode. Contract staffing and bulk hiring for seasonal orders. |
-| Retail and showroom staff | Sales staff, billing and cashier staff, store helpers and floor supervisors for showrooms and retail stores. Temporary staff for festive and sale seasons, or permanent hires. |
-| Spa and salon staff | Therapists, beauticians, hair stylists and front-desk staff for spas and salons. Share the skills and experience you need, and we send profiles for your interview and trial. |
-| Hospital and clinic support staff | Front office, billing, ward assistants, patient care attendants and housekeeping staff for hospitals and clinics. Tell us the shift pattern and any certificate each role needs. |
-| Hostel and service apartment staff | Wardens, caretakers, cooks, kitchen helpers and housekeeping staff for hostels, PGs and service apartments. Permanent or contract staff for day and night duty. |
-| E-commerce staff | Pickers, packers, sorters, delivery staff and data entry operators for e-commerce sellers and fulfilment centres. Extra staff for sale peaks through contract staffing or bulk hiring. |
-| Logistics and warehouse staff | Loaders, unloaders, warehouse helpers, inventory staff and licensed forklift operators for warehouses and logistics firms in Chennai and Tamil Nadu. Contract or bulk hiring. |
-| Mobile phone manufacturing staff | Assembly line operators, testers, quality checkers and packers for mobile phone and electronics plants around Sriperumbudur and Chennai. Bulk hiring and contract staffing for shift work. |
+| Contract staffing | Workers stay on our payroll while they work at your site. We handle wages, PF, ESI and replacements, and send one monthly invoice. For orders of five or more people in Tamil Nadu. |
+| Bulk hiring | Many people for one start date: a new site, a sale season or a new calling team. We plan joining batches around your date. Send the roles, headcount, location and shift. |
+| Accounts staff | Accounts assistants, billing clerks and Tally data entry staff on contract or in bulk. Candidates can take a Tally or Excel test. |
+| Admin staff | Office administrators, data entry staff, document controllers and office assistants for offices, factories and campuses. |
+| HR staff | HR executives, contract recruiters and time-office assistants for new sites, mass-hiring drives and daily attendance work. |
+| Receptionists | Front desk staff for offices, hospitals, hotels, schools and showrooms, with leave relief on contract orders. |
+| Telecallers | Tamil, English and Hindi telecallers for BPOs, colleges, clinics and trading offices. Each candidate gives a recorded voice sample. |
+| Housekeeping staff | Office, factory, hospital and apartment cleaning crews, washroom attendants and pantry staff. |
+| House maids | House maids in groups of five or more for apartment associations, serviced residences and staff quarters. We do not place a single maid in a private home. |
+| Hostel wardens | Resident, deputy and night wardens, women and men, for college, working and factory hostels. |
+| Pickers and packers | Pickers, packers and sorters for warehouses, e-commerce hubs and factories, with extra crews for sale weeks. |
+| Helpers | Factory, loading, stores and office helpers. Our turnaround for helpers is 48 hours after the requirement is agreed in writing. |
+| Staff nurses | GNM and B.Sc nurses for hospitals, clinics, care homes and factory health rooms. Orders of five or more. |
+| Elder care staff | Day, night and live-in attendants for elder care homes and hospitals. Orders of five or more. |
 
 Do not repeat "Chennai manpower agency" in every line. Plain descriptions read better and are within Google's rules.
 
@@ -105,7 +105,7 @@ Use clear, well-lit phone photos. Landscape for the cover photo. Name files plai
 - [ ] Suggested real questions (use only if they have been asked):
   - What details do you need to send staff? (Role, how many, by when, location, shift.)
   - Do you supply staff to Sriperumbudur and Oragadam?
-  - Which hiring models do you offer? (Permanent placement, contract staffing, bulk hiring.)
+  - Do you supply staff on contract or in bulk? (Both.)
   - How fast can you supply helpers? (Helpers within 48 hours; skilled roles within 7 days.)
   - Do you handle PF and ESI for contract staff? ([compliance scope to confirm])
   - What are your office hours?
@@ -170,17 +170,17 @@ For social pages that only show a city, use "Aminjikarai, Chennai". Where a dire
 
 Keep a log: directory, login email, date changed, screenshot. Re-check every listing once a quarter.
 
-Old-site services such as events, packers and movers, and payroll outsourcing: list them only if the owner confirms they are still offered. Security guard services stay off until a PSARA licence is confirmed.
+Old-site services such as events, packers and movers, permanent placement and payroll outsourcing: remove them from every listing. The owner limited the business to contract and bulk supply on 30 Dec 2026. Security guard services stay off until a PSARA licence is confirmed.
 
 ---
 
 ## 3. Standard descriptions (paste everywhere)
 
 ### 250 characters
-> Lifeline Crew, Aminjikarai, Chennai: manpower supply and recruitment for employers across Tamil Nadu. Permanent placement, contract staffing and bulk hiring for factories, offices, hospitals and retail. Call or WhatsApp +91 99622 99076.
+> Lifeline Crew, Aminjikarai, Chennai: contract and bulk manpower supply across Tamil Nadu. Accounts, admin, HR, reception, telecalling, housekeeping, house maids, hostel wardens, pickers, packers, helpers, staff nurses, elder care staff. WhatsApp +91 99622 99076.
 
 ### 750 characters
-> Lifeline Crew is a manpower supply and recruitment agency in Aminjikarai, Chennai. We help employers across Tamil Nadu hire through permanent placement, contract staffing and bulk hiring. We supply staff for IT companies, BPOs and call centres, offices, factories, automobile and pharma units, textile and garment units, showrooms, spas and salons, hospitals and clinics, hostels and service apartments, e-commerce, warehouses and mobile phone plants. Tell us the role, how many people you need and the joining date, and we will reply with questions or a quote. We start with Chennai and its industrial belt, including Sriperumbudur, Oragadam, Ambattur, Guindy and OMR, and work across Tamil Nadu. Call or WhatsApp +91 99622 99076.
+> Lifeline Crew supplies contract and bulk manpower to employers across Tamil Nadu from Aminjikarai, Chennai. Office staff: accounts, admin, HR, reception and telecalling. Support staff: housekeeping, house maids, hostel wardens, pickers, packers, helpers, staff nurses and elder care staff. We work with offices, BPOs, factories, warehouses, e-commerce sites, showrooms, hospitals, hostels and apartments that need five or more people. On contract, workers stay on our payroll and we handle wages, PF and ESI. For bulk orders, we plan joining batches around your start date. Tell us the role, how many people you need, the location and the joining date, and we will reply with questions or a written quote. Call or WhatsApp +91 99622 99076.
 
 For Google Business Profile, drop the last sentence ("Call or WhatsApp ...").
 

@@ -10,7 +10,7 @@ module.exports = [
     h1: 'Housekeeping Services in Chennai for Offices and Sites',
     tamil: 'சென்னையில் நிறுவனங்களுக்கு ஹவுஸ்கீப்பிங் சேவை',
     summary: 'Lifeline Crew supplies contract housekeeping staff to offices, IT parks, hospitals, malls, factories and apartment complexes in Chennai. Our office is in Aminjikarai, so meeting before you decide is simple. Orders start at five people. A quote lists wages, PF, ESI, our charge and GST separately. We do not offer one-time home cleaning.',
-    chips: ['Office cleaners', 'IT park housekeeping crew', 'Washroom attendants', 'Pantry staff', 'Mall and lobby cleaners', 'Apartment block cleaners', 'Housekeeping supervisors'],
+    chips: ['Office cleaners', 'IT park housekeeping crew', 'Washroom attendants', 'Pantry staff', 'Mall and lobby cleaners', 'Apartment block cleaners', 'Housekeeping crew leads'],
     areasTitle: 'What housekeeping needs look like across Chennai',
     areas: [
       ['OMR and Taramani', 'Large floors, night-shift occupancy and shared cafeterias. Deep cleaning usually has to fit between the last night cab and the first morning login.'],
@@ -46,7 +46,7 @@ module.exports = [
     h1: 'Housekeeping Services in Coimbatore for Businesses',
     tamil: 'கோயம்புத்தூரில் ஹவுஸ்கீப்பிங் பணியாளர்கள்',
     summary: 'Lifeline Crew recruits contract housekeeping crews for Coimbatore factories, textile mills, hospitals, colleges, IT offices and apartment communities. We have no Coimbatore branch. We recruit from Chennai by phone and video, and you meet the crew at your site before they start. Orders begin at five people, with one named supervisor for larger crews.',
-    chips: ['Factory housekeeping staff', 'Mill hostel cleaners', 'Hospital cleaners', 'Campus cleaning staff', 'IT office housekeeping', 'Canteen cleaners', 'Housekeeping supervisors'],
+    chips: ['Factory housekeeping staff', 'Mill hostel cleaners', 'Hospital cleaners', 'Campus cleaning staff', 'IT office housekeeping', 'Canteen cleaners', 'Housekeeping crew leads'],
     areasTitle: 'Where Coimbatore employers need housekeeping crews',
     areas: [
       ['Peelamedu and Avinashi Road', 'Colleges, hospitals, TIDEL Park and hotels in one stretch. Hospital blocks need round-the-clock shifts, while campuses need early mornings.'],
@@ -72,7 +72,7 @@ module.exports = [
       { q: 'Can you staff housekeeping for a college campus?', a: 'Yes. Colleges need a large crew at the start of term, fewer people in vacations and extra hands for exams and functions. Put that calendar in the contract, with a minimum headcount for lean months. The crew then knows the pattern, and you do not pay for idle posts.' },
       { q: 'Will the staff speak Tamil?', a: 'Most candidates from the region speak Tamil. Coimbatore also has many workers from Kerala and northern states, so a mixed crew may use Malayalam or Hindi among themselves. Tell us which posts deal with visitors or patients, and we keep Tamil speakers there.' },
     ],
-    links: [['/answers/hire-bulk-housekeeping-staff-coimbatore/', 'How to hire bulk housekeeping staff in Coimbatore'], ['/industries/textile-garments/', 'Staff for textile mills'], ['/resources/housekeeping-contract-format/', 'Housekeeping contract format']],
+    links: [['/answers/hire-bulk-housekeeping-staff-coimbatore/', 'How to hire bulk housekeeping staff in Coimbatore'], ['/industries/manufacturing/', 'Helpers and packers for factories'], ['/resources/housekeeping-contract-format/', 'Housekeeping contract format']],
   },
   {
     path: '/cities/madurai/housekeeping/', parent: ['cities', 'madurai'], crumb: 'Housekeeping', city: 'Madurai', role: 'housekeeping-staff',
@@ -82,7 +82,7 @@ module.exports = [
     h1: 'Housekeeping Services in Madurai for Hospitals and Hotels',
     tamil: 'மதுரையில் ஹவுஸ்கீப்பிங் பணியாளர்கள்',
     summary: 'Lifeline Crew supplies contract housekeeping staff to hospitals, hotels, colleges, showrooms and factories in Madurai. Hospitals and hotels are the main users here, and both need cover on every day of the year. We recruit from Chennai and hold final selection at your premises. Send bed or room count, shifts and joining date.',
-    chips: ['Hospital ward cleaners', 'Hotel room attendants', 'Public area cleaners', 'Showroom cleaners', 'College campus cleaners', 'Kitchen stewards', 'Housekeeping supervisors'],
+    chips: ['Hospital ward cleaners', 'Hotel room attendants', 'Public area cleaners', 'Showroom cleaners', 'College campus cleaners', 'Kitchen cleaners', 'Housekeeping crew leads'],
     areasTitle: 'Madurai sites that use contract housekeeping',
     areas: [
       ['Hospitals on the city\'s east and north sides', 'Wards, theatres and outpatient halls with crowds from the southern districts. Attendants\' waiting areas need as many rounds as the wards.'],
@@ -98,12 +98,12 @@ module.exports = [
       'Summers are hot. For outdoor and terrace work, start at 6 am and stop by 11 am, and move the crew indoors for the afternoon.',
     ],
     crewTitle: 'Example: crew for a 60-room hotel, seven days a week',
-    crew: [['Room attendants, 12 rooms each', '5'], ['Public area cleaners, two shifts', '2'], ['Kitchen stewards, two shifts', '2'], ['Linen room', '1'], ['Floor supervisor', '1'], ['Relief for weekly offs (11 × 1/6, rounded up)', '2'], ['Total on the roster', '13']],
+    crew: [['Room attendants, 12 rooms each', '5'], ['Public area cleaners, two shifts', '2'], ['Kitchen cleaners, two shifts', '2'], ['Linen room', '1'], ['Floor supervisor', '1'], ['Relief for weekly offs (11 × 1/6, rounded up)', '2'], ['Total on the roster', '13']],
     crewNote: 'An illustration at full occupancy, not a client hotel. Below about 60% occupancy, two attendants fewer can manage.',
     payTitle: 'Which minimum wage applies in Madurai?',
     pay: `It depends on the employer. In a private hospital with up to 50 beds, a sweeper or sanitary worker must get at least ${rs(HOSPITAL.sweeper.z[0])} a month from 1 April 2026, because hospitals have their own order. In a Madurai showroom or office, the figure is ${rs(H[0])}. Hotels and restaurants come under a third order. Ask your agency which one it used.`,
     faqs: [
-      { q: 'Can you supply hotel room attendants in Madurai?', a: 'Yes, as part of an order of five or more, along with public area cleaners and kitchen stewards. Tell us the number of rooms, usual occupancy, linen system and check-out time. For the festival weeks, confirm the extra headcount at least three weeks ahead.' },
+      { q: 'Can you supply hotel room attendants in Madurai?', a: 'Yes, as part of an order of five or more, along with public area cleaners and kitchen cleaners. Tell us the number of rooms, usual occupancy, linen system and check-out time. For the festival weeks, confirm the extra headcount at least three weeks ahead.' },
       { q: 'Do you provide housekeeping staff for small clinics?', a: 'A single clinic often needs only one or two people, which is below our minimum of five. A group of clinics, or a clinic combined with a lab and pharmacy, can place one order and share relief staff. Include ward aides or front office staff in the same request.' },
       { q: 'Who supervises the crew if your office is in Chennai?', a: 'A working supervisor at your site runs the checklist, attendance and daily problems. We handle wages, replacements and paperwork from Chennai, and you have one contact on phone and WhatsApp. For crews below ten, one senior cleaner can take the supervisor\'s role with an allowance.' },
       { q: 'Is housekeeping staff cheaper in Madurai than in Chennai?', a: 'The minimum wage is the same, because both cities are corporations in Zone A. Market wages can differ, since rent and travel cost less in Madurai. Savings usually come from people living close to work and staying longer, not from a lower legal rate.' },
@@ -118,7 +118,7 @@ module.exports = [
     h1: 'Housekeeping Services in Trichy for Campuses and Plants',
     tamil: 'திருச்சியில் ஹவுஸ்கீப்பிங் பணியாளர்கள்',
     summary: 'Lifeline Crew supplies contract housekeeping staff to colleges, hospitals, fabrication units, hotels and offices in Trichy (Tiruchirappalli). Campuses with hostels are the steadiest users. We recruit from our Chennai office and finish selection at your site. Tell us the buildings, the term dates or shifts, and how many people you use today.',
-    chips: ['Campus cleaning staff', 'Hostel block cleaners', 'Hospital cleaners', 'Factory housekeeping staff', 'Mess and kitchen cleaners', 'Hotel housekeeping', 'Housekeeping supervisors'],
+    chips: ['Campus cleaning staff', 'Hostel block cleaners', 'Hospital cleaners', 'Factory housekeeping staff', 'Mess and kitchen cleaners', 'Hotel housekeeping', 'Housekeeping crew leads'],
     areasTitle: 'Trichy locations and the cleaning work they need',
     areas: [
       ['Thuvakudi and Thiruverumbur', 'Fabrication units near BHEL. Grinding dust, welding spatter and packing waste, plus canteens and rest rooms.'],
@@ -154,7 +154,7 @@ module.exports = [
     h1: 'Hospital Housekeeping Staff in Chennai and Tamil Nadu',
     tamil: 'மருத்துவமனை ஹவுஸ்கீப்பிங் பணியாளர்கள்',
     summary: 'Lifeline Crew supplies housekeeping staff to hospitals, nursing homes and diagnostic centres in Tamil Nadu. Hospital cleaning is infection control, so the order must state risk areas, shifts, waste handling and training, not only headcount. We supply people for general wards, outpatient halls and support areas, with your infection-control nurse setting the method and signing off training.',
-    chips: ['Ward cleaners', 'OT and ICU cleaners', 'Outpatient area cleaners', 'Biomedical waste handlers', 'Linen and laundry staff', 'Ward boys and attenders', 'Housekeeping supervisors'],
+    chips: ['Ward cleaners', 'OT and ICU cleaners', 'Outpatient area cleaners', 'Biomedical waste handlers', 'Linen and laundry staff', 'Ward helpers', 'Housekeeping crew leads'],
     areasTitle: 'Risk areas and how staffing differs',
     areas: [
       ['High risk: theatres, ICU, isolation', 'Fixed, trained people only. No rotation with public areas, separate mops and a record for every terminal clean.'],

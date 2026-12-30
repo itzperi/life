@@ -63,7 +63,6 @@ module.exports = {
     PLACED: 'people placed',
     LICENCES: 'licences held',
   },
-  payrollOutsourcing: true, // listed on the old site's services menu; owner to re-confirm
 
   // Profiles for JSON-LD sameAs and the footer. Add exact URLs once confirmed.
   sameAs: [

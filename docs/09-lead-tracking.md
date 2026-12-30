@@ -4,7 +4,7 @@
 `/assets/site.js` works out the visitor's source once per session and adds it to every WhatsApp message as a last line, for example:
 
 ```
-Ref: organic/google.com /industries/pharma/
+Ref: organic/google.com /industries/manufacturing/
 Ref: ai/chatgpt.com /cities/hosur/
 Ref: google/cpc /cities/chennai/
 Ref: google/organic/gbp /cities/chennai/

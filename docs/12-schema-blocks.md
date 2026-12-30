@@ -125,27 +125,103 @@ Validate after launch with https://validator.schema.org and https://search.googl
         {
           "@type": "City",
           "name": "Krishnagiri"
+        },
+        {
+          "@type": "City",
+          "name": "Cuddalore"
+        },
+        {
+          "@type": "City",
+          "name": "Viluppuram"
+        },
+        {
+          "@type": "City",
+          "name": "Kallakurichi"
+        },
+        {
+          "@type": "City",
+          "name": "Tiruvannamalai"
+        },
+        {
+          "@type": "City",
+          "name": "Ranipet"
+        },
+        {
+          "@type": "City",
+          "name": "Tirupathur"
+        },
+        {
+          "@type": "City",
+          "name": "Dharmapuri"
+        },
+        {
+          "@type": "City",
+          "name": "Nilgiris"
+        },
+        {
+          "@type": "City",
+          "name": "Perambalur"
+        },
+        {
+          "@type": "City",
+          "name": "Ariyalur"
+        },
+        {
+          "@type": "City",
+          "name": "Mayiladuthurai"
+        },
+        {
+          "@type": "City",
+          "name": "Nagapattinam"
+        },
+        {
+          "@type": "City",
+          "name": "Tiruvarur"
+        },
+        {
+          "@type": "City",
+          "name": "Pudukkottai"
+        },
+        {
+          "@type": "City",
+          "name": "Sivaganga"
+        },
+        {
+          "@type": "City",
+          "name": "Ramanathapuram"
+        },
+        {
+          "@type": "City",
+          "name": "Virudhunagar"
+        },
+        {
+          "@type": "City",
+          "name": "Theni"
+        },
+        {
+          "@type": "City",
+          "name": "Tenkasi"
         }
       ],
-      "description": "Lifeline Crew is a Chennai-based manpower supply and recruitment agency. It supplies staff to employers across Tamil Nadu through permanent placement, contract staffing and bulk hiring.",
+      "description": "Lifeline Crew is a Chennai-based manpower supply agency. It supplies contract and bulk manpower to employers across Tamil Nadu: accounts, admin, HR, reception and telecalling staff, housekeeping staff, house maids, hostel wardens, pickers, packers, helpers, staff nurses and elder care staff.",
       "founder": {
         "@id": "https://www.lifelinecrew.in/about/#founder"
       },
       "knowsAbout": [
-        "IT companies",
-        "BPO & call centres",
-        "Office staff",
-        "Manufacturing",
-        "Automobile",
-        "Pharma",
-        "Textile & garments",
-        "Retail & showrooms",
-        "Spas & salons",
-        "Hospitals & clinics",
-        "Hostels & service apartments",
-        "E-commerce",
-        "Logistics & warehousing",
-        "Mobile phone manufacturing"
+        "Contract staffing",
+        "Bulk hiring",
+        "Housekeeping staff",
+        "House maids",
+        "Hostel wardens",
+        "Pickers and packers",
+        "Helpers",
+        "Accounts staff",
+        "Admin staff",
+        "HR staff",
+        "Receptionists",
+        "Telecallers",
+        "Staff nurses",
+        "Elder care staff"
       ],
       "knowsLanguage": [
         "en",
@@ -182,14 +258,6 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Permanent placement",
-              "url": "https://www.lifelinecrew.in/services/permanent-placement/"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
               "name": "Contract staffing",
               "url": "https://www.lifelinecrew.in/services/contract-staffing/"
             }
@@ -200,14 +268,6 @@ Validate after launch with https://validator.schema.org and https://search.googl
               "@type": "Service",
               "name": "Bulk hiring",
               "url": "https://www.lifelinecrew.in/services/bulk-hiring/"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Payroll outsourcing",
-              "url": "https://www.lifelinecrew.in/services/payroll-outsourcing/"
             }
           }
         ]
@@ -232,7 +292,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/#webpage",
       "url": "https://www.lifelinecrew.in/",
       "name": "Manpower Supply Agency in Tamil Nadu | Lifeline Crew",
-      "description": "Lifeline Crew supplies factory, BPO, office, housekeeping, hospital and retail staff to employers across Tamil Nadu. WhatsApp +91 99622 99076 for a quote today.",
+      "description": "Contract and bulk manpower in Tamil Nadu: accounts, admin, HR, reception, telecallers, housekeeping, maids, wardens, pickers, packers, helpers. WhatsApp us.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://www.lifelinecrew.in/#website"
@@ -261,7 +321,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "How much does a manpower agency charge in Chennai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For permanent placement, published market rates run from about 8.33% to 16.67% of the hire's annual CTC. For contract staffing, agencies add a monthly service charge to wages, PF and ESI, plus 18% GST. Rates depend on role, volume and duration. Lifeline Crew's fee is quoted in writing for each requirement before you commit. WhatsApp your role for a written quote."
+            "text": "For contract staff, agencies add a monthly service charge to wages, PF and ESI, plus 18% GST. Published market charges run from about 5% to 15% or more on top of wages. Rates depend on role, headcount and duration. Lifeline Crew's fee is quoted in writing for each requirement before you commit. WhatsApp your role for a written quote."
           }
         },
         {
@@ -269,7 +329,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "How fast can Lifeline Crew supply staff?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Speed depends on the role, the location and the wage offered. Helpers and housekeeping staff near Chennai usually close faster than skilled operators or nurses in smaller towns. Our turnaround: 48 hours for helpers and 7 days for skilled roles. Send the role, headcount, location and joining date on WhatsApp and we will give you a date in writing."
+            "text": "Speed depends on the role, the location and the wage offered. Helpers, packers and housekeeping staff near Chennai usually join faster than accounts, HR or telecalling staff, who often serve a notice period. Our turnaround: 48 hours for helpers and 7 days for skilled roles. Send the role, headcount, location and joining date on WhatsApp and we will give you a date in writing."
           }
         },
         {
@@ -277,7 +337,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "Do you do bulk hiring?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Lifeline Crew handles bulk hiring for factories, warehouses, BPOs and retail chains across Tamil Nadu, from our Chennai office. Tell us the roles, headcount per shift, wage and joining date. Our bulk hiring checklist explains what to prepare before the drive starts."
+            "text": "Yes. Lifeline Crew handles bulk hiring of helpers, packers, pickers, housekeeping staff, telecallers and office staff across Tamil Nadu, from our Chennai office. Tell us the roles, headcount per shift, wage and joining date. Our bulk hiring checklist explains what to prepare before the drive starts."
           }
         },
         {
@@ -285,15 +345,15 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "What is the replacement guarantee?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If a placed person leaves or does not work out within the agreed window, the agency finds a replacement. Market practice in India ranges from 30 to 90 days for permanent placement. For contract staff, replacement continues for the life of the contract. Lifeline Crew's replacement terms are set out in writing with every quote."
+            "text": "If a person leaves or does not suit the work, the agency sends someone else. On contract orders this cover normally runs for the life of the contract, so ask how fast a replacement arrives and how empty shifts are deducted. Lifeline Crew's replacement terms are set out in writing with every quote."
           }
         },
         {
           "@type": "Question",
-          "name": "Contract staffing or permanent placement: which is better?",
+          "name": "Which roles does Lifeline Crew supply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Contract staffing suits seasonal peaks, projects and roles where volume is uncertain; the worker stays on the agency payroll and you pay monthly. Permanent placement suits long-term and skilled roles; the worker joins your payroll and you pay the agency once. Many employers use both. Our comparison guide sets out costs and rules."
+            "text": "Office roles: accounts, admin, HR, reception and telecalling staff. Support roles: housekeeping staff, house maids, hostel wardens, pickers, packers and helpers. Care roles: staff nurses and elder care staff. We supply them on contract or in bulk, for orders of five or more people. We do not recruit for technical or skilled trade posts."
           }
         },
         {
@@ -301,7 +361,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "What documents do I need to hire through an agency?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For contract staffing you sign a service agreement and share your work-order details. If the contractor has 50 or more contract workers, it needs a licence under the OSH Code, and you may have principal-employer duties. Workers bring identity, address, bank and education documents. We send a checklist with every quote."
+            "text": "For contract staffing you sign a service agreement and share your work-order details. If the contractor has 50 or more contract workers, it needs a licence under the OSH Code, and you may have principal-employer duties. Workers bring identity, address and bank documents. We send a checklist with every quote."
           }
         },
         {
@@ -309,7 +369,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "Which agency supplies housekeeping, security, BPO and factory staff in Chennai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Lifeline Crew supplies housekeeping, BPO and call-centre, office and factory staff to employers in Chennai and across Tamil Nadu. Security guards are different: only agencies holding a PSARA licence may supply them, so ask any agency for that licence. WhatsApp +91 99622 99076 with your requirement."
+            "text": "Lifeline Crew supplies housekeeping staff, telecallers for BPOs, office staff, and helpers and packers for factories in Chennai and across Tamil Nadu. Security guards are different: only agencies holding a PSARA licence may supply them, so ask any agency for that licence. WhatsApp +91 99622 99076 with your requirement."
           }
         }
       ]
@@ -330,7 +390,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "@type": "HowToStep",
           "position": 2,
           "name": "Get a written quote",
-          "text": "We confirm wages, shifts, the hiring model and our charges in writing. Turnaround: 48 hours for helpers and 7 days for skilled roles."
+          "text": "We confirm wages, shifts, the contract length and our charges in writing. Turnaround: 48 hours for helpers and 7 days for skilled roles."
         },
         {
           "@type": "HowToStep",
@@ -450,7 +510,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/roles/housekeeping-staff/#service",
       "name": "Housekeeping Staff Supply for Companies in Tamil Nadu",
       "serviceType": "Manpower supply",
-      "description": "Lifeline Crew supplies housekeeping staff to offices, factories, hospitals, hotels and apartment complexes across Tamil Nadu. You can order cleaners, pantry staff, washroom attendants and supervisors, on contract or on your own payroll. Helpers can join in 48 hours once the requirement is agreed in writing. Send the site type, area and shift timings for a quote.",
+      "description": "Lifeline Crew supplies housekeeping staff to offices, factories, hospitals, hotels and apartment complexes across Tamil Nadu. You can order cleaners, pantry staff, washroom attendants and crew leads, on contract or as one bulk order. Helpers can join in 48 hours once the requirement is agreed in writing. Send the site type, area and shift timings for a quote.",
       "provider": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
@@ -552,7 +612,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/services/contract-staffing/#webpage",
       "url": "https://www.lifelinecrew.in/services/contract-staffing/",
       "name": "Contract Staffing Services in Tamil Nadu | Lifeline",
-      "description": "Contract workers on our payroll for factories, warehouses, hospitals and offices in Tamil Nadu. We handle wages, PF, ESI and replacements. WhatsApp us today.",
+      "description": "Contract office staff, housekeeping, pickers, packers and helpers on our payroll across Tamil Nadu. We handle wages, PF, ESI and replacements. WhatsApp us.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://www.lifelinecrew.in/#website"
@@ -560,7 +620,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "about": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.lifelinecrew.in/assets/og-default.png"
@@ -605,7 +665,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/services/contract-staffing/#service",
       "name": "Contract staffing",
       "serviceType": "Contract staffing",
-      "description": "Contract staffing means the workers you need stay on the Lifeline Crew payroll while they work at your site under your supervision. We pay wages, PF and ESI, keep attendance and wage records, and send you one monthly invoice. If someone leaves or stays absent, we send a replacement. It suits helpers, operators, packers, housekeeping, warehouse and front-office roles. First batches can be ready within 48 hours for helpers and 7 days for skilled roles.",
+      "description": "Contract staffing means the workers you need stay on the Lifeline Crew payroll while they work at your site under your supervision. We pay wages, PF and ESI, keep attendance and wage records, and send you one monthly invoice. If someone leaves or stays absent, we send a replacement. It suits all our roles: accounts, admin, HR, reception, telecalling, housekeeping, house maids, hostel wardens, pickers, packers, helpers, staff nurses and elder care staff. First batches can be ready within 48 hours for helpers and 7 days for skilled roles.",
       "provider": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
@@ -668,7 +728,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
 }
 ```
 
-## /industries/pharma/
+## /industries/manufacturing/
 
 ```json
 {
@@ -712,10 +772,10 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelinecrew.in/industries/pharma/#webpage",
-      "url": "https://www.lifelinecrew.in/industries/pharma/",
-      "name": "Pharma Manpower Consultancy in Tamil Nadu | Lifeline",
-      "description": "Production chemists, QC analysts, packing staff and pharmacists for pharma units at Alathur, Gummidipoondi and Chennai distributors. WhatsApp or call us today.",
+      "@id": "https://www.lifelinecrew.in/industries/manufacturing/#webpage",
+      "url": "https://www.lifelinecrew.in/industries/manufacturing/",
+      "name": "Factory Helpers and Packers Supply in TN | Lifeline Crew",
+      "description": "Contract helpers, packers, housekeeping and time-office staff for factories in Ambattur, Gummidipoondi, Sriperumbudur, Hosur and Coimbatore. WhatsApp us today.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://www.lifelinecrew.in/#website"
@@ -723,7 +783,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "about": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.lifelinecrew.in/assets/og-default.png"
@@ -736,12 +796,12 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelinecrew.in/industries/pharma/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/industries/manufacturing/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelinecrew.in/industries/pharma/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/industries/manufacturing/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -758,17 +818,17 @@ Validate after launch with https://validator.schema.org and https://search.googl
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Pharma",
-          "item": "https://www.lifelinecrew.in/industries/pharma/"
+          "name": "Manufacturing",
+          "item": "https://www.lifelinecrew.in/industries/manufacturing/"
         }
       ]
     },
     {
       "@type": "Service",
-      "@id": "https://www.lifelinecrew.in/industries/pharma/#service",
-      "name": "Pharma Manpower Supply in Chennai and Tamil Nadu",
+      "@id": "https://www.lifelinecrew.in/industries/manufacturing/#service",
+      "name": "Factory Manpower Supply: Helpers, Packers and Housekeeping",
       "serviceType": "Manpower supply and recruitment",
-      "description": "Lifeline Crew supplies staff to pharmaceutical manufacturers, API units, formulation plants and pharma distributors in Tamil Nadu. We fill production chemists and operators, QC and QA executives, packing line staff, warehouse assistants and registered pharmacists. Demand comes from the SIDCO pharma estate at Alathur near Thiruporur, from Gummidipoondi in Tiruvallur district, and from distributors and stockists across Chennai. Profiles can be shared within 48 hours for helpers and 7 days for skilled roles. WhatsApp or call +91 99622 99076 to discuss your vacancy.",
+      "description": "Lifeline Crew supplies contract and bulk manpower to factories in Tamil Nadu: production helpers, loading helpers, packers, housekeeping crews and hostel wardens, with time-office, HR, accounts and admin staff for the plant office. We work with engineering, automobile, electronics, garment, pharma, plastics and food units. Requests come from Ambattur, Sriperumbudur and Gummidipoondi near Chennai, from Hosur, and from Coimbatore, Tiruppur and Salem. Our turnaround is 48 hours for helpers and 7 days for skilled roles. WhatsApp or call +91 99622 99076 with your shift plan and headcount.",
       "provider": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
@@ -778,27 +838,13 @@ Validate after launch with https://validator.schema.org and https://search.googl
       },
       "audience": {
         "@type": "BusinessAudience",
-        "name": "Pharma employers"
+        "name": "Manufacturing employers"
       },
-      "url": "https://www.lifelinecrew.in/industries/pharma/",
+      "url": "https://www.lifelinecrew.in/industries/manufacturing/",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Pharma roles",
+        "name": "Manufacturing roles",
         "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Production chemists (B.Sc, M.Sc) supply"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Granulation, compression and coating operators supply"
-            }
-          },
           {
             "@type": "Offer",
             "itemOffered": {
@@ -810,56 +856,84 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "QC chemists and analysts (HPLC, GC) supply"
+              "name": "Loading helpers supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "QA and IPQA executives supply"
+              "name": "Stores helpers supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Microbiologists supply"
+              "name": "Packing staff supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Packing line operators supply"
+              "name": "Carton and label packers supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Warehouse assistants supply"
+              "name": "Dispatch helpers supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Registered pharmacists for stores and distribution supply"
+              "name": "Shop-floor housekeeping staff supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Boiler and utility operators supply"
+              "name": "Canteen cleaners supply"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "HVAC and maintenance technicians supply"
+              "name": "Hostel wardens supply"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Time-office assistants supply"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HR executives supply"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Accounts assistants supply"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Admin assistants supply"
             }
           }
         ]
@@ -870,42 +944,42 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Do you check pharmacist registration?",
+          "name": "Can you supply helpers and packers on a contract basis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. For any role that needs a registered pharmacist, we ask for the Tamil Nadu Pharmacy Council registration certificate and check that the renewal is current. Wholesale and retail drug licences depend on a qualified person being present, so a lapsed registration can put your licence at risk. A copy of the certificate goes with the profile."
+            "text": "Yes. Helpers, packers and housekeeping staff are the roles most factories take on contract. They work on our payroll, and we handle wages, PF, ESI and attendance records while your team directs the work. Our turnaround is 48 hours for helpers and 7 days for skilled roles. Share the shift timings, wage and number of heads, and we confirm availability before you commit."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you find QC analysts with regulatory audit experience?",
+          "name": "Do we need a contract labour licence if we use your workers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We can search for them, though they are scarce and take longer to find than packing or production staff. Analysts who have faced USFDA, WHO-GMP or EU audits get frequent offers, so expect counter-offers. We test claims about instruments and audits in the screening call. Shortlist timing for standard roles is 48 hours for helpers and 7 days for skilled roles."
+            "text": "It depends on numbers. Under the OSH Code, the 50-worker threshold applies to the contractor, so a contractor deploying 50 or more contract workers needs a licence (as of Nov 2026). State rules may add details. As principal employer, keep copies of the contractor's licence, wage records and PF and ESI challans."
           }
         },
         {
           "@type": "Question",
-          "name": "What fee do you charge for pharma hiring?",
+          "name": "How fast can you replace a helper who stops coming?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our pharma hiring fee is quoted in writing for each requirement before you commit. For context only, permanent placement fees in the Indian market typically run from one to two months of the hire's annual pay, that is 8.33% to 16.67%, and specialist QA or regulatory roles sit toward the upper end. Contract staff are billed as wages plus statutory costs plus a service charge, with 18% GST, generally on the full invoice."
+            "text": "People who vanish without notice are a real problem in factories, especially in the first month. Replacement terms for contract helpers and packers are set out in writing with every quote. Agree on one or two standby names for each shift in the order itself, so one absence does not stop the work. Tell us the same day a worker goes missing, not at month end."
           }
         },
         {
           "@type": "Question",
-          "name": "Can contract staff work in GMP areas?",
+          "name": "Which factory roles do you not supply?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if they are trained and documented like your own staff. Auditors look at training records, not employment type. Contract packing and stores staff need induction on GMP, hygiene and gowning before they enter a controlled area. We send candidates with basic awareness, and your QA team completes the site-specific training and sign-off."
+            "text": "We supply helpers, packers, housekeeping staff, hostel wardens and plant office staff. We do not recruit people to run machines or do skilled trade work. If your order needs both, use a trade recruiter for the skilled posts and send us the support crew, with the same start date for everyone."
           }
         },
         {
           "@type": "Question",
-          "name": "What documents do you collect before a pharma joining?",
+          "name": "What wages should we offer factory helpers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We collect educational certificates, Pharmacy Council registration where relevant, the last three payslips, relieving letters, Aadhaar, PAN and bank details. For contract staff we also take nominee details for PF and ESI. Originals are seen at the interview, and your HR keeps copies under your own document control procedure."
+            "text": "The floor is the Tamil Nadu minimum wage for your industry schedule, revised from 1 April 2026 (TN Labour Department, as of Nov 2026). Above that, the local market decides. Helpers in the Ambattur and Sriperumbudur belts usually expect more than helpers in Salem or Madurai. Free food, transport or accommodation often matter as much as the cash figure."
           }
         }
       ]
@@ -961,7 +1035,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#webpage",
       "url": "https://www.lifelinecrew.in/cities/kanchipuram/",
       "name": "Manpower Supply in Sriperumbudur and Oragadam | Lifeline",
-      "description": "Operators, assemblers, quality and stores staff for plants in Sriperumbudur, Irungattukottai and Oragadam, sent from Chennai; WhatsApp or call +91 99622 99076.",
+      "description": "Helpers, packers, pickers, housekeeping crews, hostel wardens and office staff for plants in Sriperumbudur, Irungattukottai and Oragadam, sent from Chennai.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://www.lifelinecrew.in/#website"
@@ -1012,9 +1086,9 @@ Validate after launch with https://validator.schema.org and https://search.googl
     {
       "@type": "Service",
       "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#service",
-      "name": "Manpower Supply and Recruitment in Kanchipuram District",
+      "name": "Contract and Bulk Manpower Supply in Kanchipuram District",
       "serviceType": "Manpower supply and recruitment",
-      "description": "Lifeline Crew supplies workers to plants in Sriperumbudur, Irungattukottai and Oragadam, and to employers in Kanchipuram town. Typical orders are machine operators, assembly line workers, quality inspectors, stores staff and housekeeping crews for car, two-wheeler, tyre and electronics factories. We work from our Chennai office in Aminjikarai, about an hour's drive from the SIPCOT estates, and can fill openings within 48 hours for helpers and 7 days for skilled roles. Plant HR teams in the Sriperumbudur belt can WhatsApp or call +91 99622 99076.",
+      "description": "Lifeline Crew supplies contract and bulk manpower to plants in Sriperumbudur, Irungattukottai and Oragadam, and to employers in Kanchipuram town. Typical orders are factory helpers, packers, pickers for parts warehouses, housekeeping crews, wardens for worker hostels, and time-office and accounts staff. We work from our Chennai office in Aminjikarai, about an hour's drive from the SIPCOT estates, and fill orders within 48 hours for helpers and 7 days for skilled roles. Plant HR teams in the Sriperumbudur belt can WhatsApp or call +91 99622 99076.",
       "provider": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
@@ -1036,23 +1110,23 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "Can you supply staff to Oragadam and Sriperumbudur from Chennai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, we serve the Sriperumbudur, Irungattukottai and Oragadam estates from our Chennai office in Aminjikarai, which is about an hour away by road. Candidates travel to the plant for interviews or join directly on the company bus route. For common roles in Kanchipuram, profiles can be shared within 48 hours for helpers and 7 days for skilled roles."
+            "text": "Yes, we serve the Sriperumbudur, Irungattukottai and Oragadam estates from our Chennai office in Aminjikarai, which is about an hour away by road. People travel to the plant for selection or join directly on the company bus route. Orders for Kanchipuram district are filled within 48 hours for helpers and 7 days for skilled roles."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you provide women assembly operators for electronics plants in Sriperumbudur?",
+          "name": "Can you provide wardens and housekeeping for a women workers' hostel in Sriperumbudur?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, we recruit women for assembly, testing and packing lines. Hostel availability matters, so tell us whether the plant offers a hostel or transport and what the shift pattern is. We pass that on clearly to candidates before they join, which helps reduce early dropouts."
+            "text": "Yes. We supply women wardens, a deputy for weekly offs, and cleaners for rooms, corridors and washrooms. Tell us the number of residents, the shift pattern of the plant, and the room and food terms for a resident warden."
           }
         },
         {
           "@type": "Question",
-          "name": "Do contract workers for Oragadam plants come with PF and ESI?",
+          "name": "Do contract helpers for Oragadam plants come with PF and ESI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, under contract staffing, workers are on our payroll, and we handle their PF and ESI contributions, wage slips and attendance records while they work at your plant. Our service charge for contract staffing is quoted in writing for each requirement before you commit, plus GST."
+            "text": "Yes, on a contract order the workers are on our payroll, and we handle their PF and ESI contributions, wage slips and attendance records while they work at your plant. Our service charge for contract staffing is quoted in writing for each requirement before you commit, plus GST."
           }
         },
         {
@@ -1124,7 +1198,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "about": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.lifelinecrew.in/assets/og-default.png"
@@ -1170,7 +1244,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "headline": "How Much Does Contract Staffing Cost in Tamil Nadu? (2026)",
       "description": "What a contract worker really costs in Tamil Nadu: wages, PF, ESI, bonus, gratuity, service charge and GST, with a worked example. WhatsApp us for a quote.",
       "datePublished": "2026-11-12",
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "author": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
@@ -1196,7 +1270,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "How much does a manpower agency charge in Chennai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For permanent placement, published market rates run from about 8.33% to 16.67% of the hire's annual CTC. For contract staffing, agencies add a monthly service charge on top of wages and statutory dues, plus 18% GST. Rates depend on role, volume and duration. Lifeline Crew' fee: quoted in writing for each requirement before you commit. Send your role on WhatsApp for a written quote."
+            "text": "For contract staff, agencies add a monthly service charge on top of wages and statutory dues, plus 18% GST. Published market charges run from about 5% to 15% or more of wages. Rates depend on role, volume and duration. Lifeline Crew's fee: quoted in writing for each requirement before you commit. Send your role on WhatsApp for a written quote."
           }
         },
         {
@@ -1268,7 +1342,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "@id": "https://www.lifelinecrew.in/about/#webpage",
       "url": "https://www.lifelinecrew.in/about/",
       "name": "About Lifeline Crew | Manpower Agency, Aminjikarai, Chennai",
-      "description": "Who we are: Lifeline Crew, a manpower supply and recruitment agency in Aminjikarai, Chennai, serving employers across Tamil Nadu. Call +91 99622 99076.",
+      "description": "Who we are: Lifeline Crew, a contract and bulk manpower supply agency in Aminjikarai, Chennai, serving employers across Tamil Nadu. Call +91 99622 99076.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://www.lifelinecrew.in/#website"
@@ -1276,7 +1350,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       "about": {
         "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://www.lifelinecrew.in/assets/og-default.png"

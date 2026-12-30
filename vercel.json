@@ -94,6 +94,105 @@
       "permanent": true
     },
     {
+      "source": "/services/permanent-placement",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/payroll-outsourcing",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/services/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/contract-vs-permanent-vs-payroll-staffing",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/services/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/it-companies",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/it-parks-offices/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/spas-salons",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/automobile",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/pharma",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/textile-garments",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/mobile-phone-manufacturing",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/industries/manufacturing/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -157,6 +256,96 @@
     {
       "source": "/enquiry.html",
       "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/services/permanent-placement",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/permanent-placement/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/payroll-outsourcing",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/services/payroll-outsourcing/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/contract-vs-permanent-vs-payroll-staffing",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/contract-vs-permanent-vs-payroll-staffing/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/it-companies",
+      "destination": "/industries/it-parks-offices/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/it-companies/",
+      "destination": "/industries/it-parks-offices/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/spas-salons",
+      "destination": "/industries/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/spas-salons/",
+      "destination": "/industries/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/automobile",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/automobile/",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/pharma",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/pharma/",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/textile-garments",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/textile-garments/",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/mobile-phone-manufacturing",
+      "destination": "/industries/manufacturing/",
+      "permanent": true
+    },
+    {
+      "source": "/industries/mobile-phone-manufacturing/",
+      "destination": "/industries/manufacturing/",
       "permanent": true
     }
   ],

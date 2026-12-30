@@ -13,14 +13,14 @@ npm run images   # re-render OG image and icons (needs Chrome or Edge)
 | Path | What |
 |---|---|
 | `src/config.js` | **All business facts.** Unknown facts no longer show chips: fee and replacement use the neutral wording in `factFallbacks`, and sentences about capacity, licences, years, people placed and candidate fees (wrapped in `[[...]]` in the data files) stay hidden until you fill the value and rebuild |
-| `src/data/services.js` | 4 service pages (permanent, contract, bulk, payroll), each with its own prefilled WhatsApp message |
-| `src/data/industries.js`, `industries-more.js` | 14 + 2 industry pages |
+| `src/data/services.js` | 2 service pages (contract staffing, bulk hiring), each with its own prefilled WhatsApp message |
+| `src/data/industries.js`, `industries-more.js` | 8 + 2 workplace pages. They offer only the listed roles |
 | `src/data/roles.js` | 10 role pages |
 | `src/data/focus.js` | City + role and industry + role pages |
 | `src/data/resources.js`, `answers-more.js` | 3 rate and format pages, 4 cost and hiring answers |
 | `src/data/wages.js` | Tamil Nadu minimum wages. **Update every April**, then rebuild |
-| `src/data/cities.js`, `cities-more.js` | 20 city and district pages |
-| `src/data/guides.js` | 4 guides |
+| `src/data/cities.js`, `cities-more.js`, `cities-new.js`, `care.js` | 39 city and district pages (all 38 districts) |
+| `src/data/guides.js` | 3 guides |
 | `src/build.js` | Templates for home, hubs, about, contact, jobs and privacy; sitemap, robots, llms.txt, redirects |
 | `src/lib/layout.js` | Head, header, footer, sticky Call/WhatsApp bar, quote form, JSON-LD |
 | `src/assets/site.js` | Lead-source tagging and the GA4 events `call_click`, `whatsapp_click`, `lead_submit` |

@@ -15,6 +15,8 @@ const fail = (u, msg) => fails.push(`${u}: ${msg}`);
 const sentences = {};
 const BANNED = /\b(best|leading|no\.? ?1|world-class|seamless(?! steel)|cutting-edge)\b|100%/gi;
 
+const OFF_LIST = /\b(permanent placements?|payroll outsourcing|IT staffing|machine operators?|CNC|welders?|fitters?|pharmacists?|doctors? (?:for hire|supply)|technicians?|electricians?|plumbers?|carpenters?|tailors?|chefs?|cooks?|gardeners?|therapists?|beauticians?|drivers? (?:for hire|supply)|delivery (?:riders?|boys?|staff)|loaders?|sales ?(?:people|men|men|staff|executives?)|ITI (?:trade|certificates?))\b/gi;
+const ON_LIST = /account|tally|billing|GST|payroll assist|admin|office|data entry|document controller|facility|clerk|HR|recruiter|reception|desk|help desk|caller|appointment|housekeep|clean|washroom|pantry|room attendant|guest house attendant|linen|laundry|waste|maid|warden|caretaker|pick|pack|sort|scan|stock|returns|label|shift lead|helper|nurse|elder|care attendant/i;
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8'); const u = urlOf(f); const is404 = u === '/404.html';
   const h1 = (html.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) fail(u, `${h1} H1 tags`);
@@ -64,6 +66,10 @@ for (const f of files) {
   // a link that only quotes the title of the guard-charges answer is not a claim to supply guards
   const ownText = text.split('How much does a security guard agency charge in Chennai?').join(' ').split('Security guard agency charges').join(' ');
   if (/security guard/i.test(ownText) && !/PSARA/.test(text)) fail(u, 'mentions security guards without PSARA caveat');
+  // Owner's scope (30 Dec 2026): contract and bulk supply of 12 listed roles only. See docs/00-facts-and-rules.md.
+  const scopeText = (dec(title) + ' ' + dec(desc) + ' ' + text + ' ' + lds.map((m) => m[1]).join(' ')).replace(/backhoe loader|Do you supply delivery riders\?|Do you supply salespeople for the showroom floor\?/g, ' ');
+  const off = scopeText.match(OFF_LIST) || []; if (off.length) fail(u, 'outside the agreed services or roles: ' + [...new Set(off)].join(', '));
+  for (const m of html.matchAll(/data-role="([^"]+)"/g)) if (/^[\x00-\x7f]+$/.test(m[1]) && !ON_LIST.test(dec(m[1]))) fail(u, 'role chip outside the list: ' + m[1]);
   for (const s of text.split(/(?<=[.?!])\s+/)) { const k = s.trim(); if (k.split(' ').length >= 9) (sentences[k] = sentences[k] || new Set()).add(u); }
   results.push({ u, tl, dl, words, ph, types: types.join('+'), bytes: Buffer.byteLength(html) });
 }

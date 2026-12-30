@@ -19,12 +19,12 @@ Rules for everyone who answers this number:
 |---|---|
 | Business name | Lifeline Crew (match the Google Business Profile name once aligned) |
 | Category | Employment agency, or the closest option offered (for example Professional services) |
-| About (short status) | Manpower supply and recruitment for employers in Tamil Nadu. Message us: role, how many, by when. |
-| Description | Lifeline Crew is a manpower supply and recruitment agency in Aminjikarai, Chennai. We help employers across Tamil Nadu hire through permanent placement, contract staffing and bulk hiring. Send us the role, how many people you need, the joining date, the city and the shift. We reply with questions or a quote. Job seekers: please see https://www.lifelineplacements.com/jobs/ |
+| About (short status) | Contract and bulk manpower supply in Tamil Nadu. Message us: role, how many, by when. |
+| Description | Lifeline Crew supplies contract and bulk manpower across Tamil Nadu: accounts, admin, HR, reception, telecalling, housekeeping, house maids, hostel wardens, pickers, packers, helpers, staff nurses and elder care staff. Send us the role, how many people, the joining date, the city and the shift. Job seekers: please see https://www.lifelinecrew.in/jobs/ |
 | Address | 4th Floor, Nelson Towers, A Wing, No. 51/117, Nelson Manickam Road, Aminjikarai, Chennai 600029, Tamil Nadu |
 | Hours | [opening time to confirm] to 8:00 pm, [working days to confirm] |
 | Email | lifelineplacements@gmail.com (owner to re-confirm before adding) |
-| Website | https://www.lifelineplacements.com/ |
+| Website | https://www.lifelinecrew.in/ |
 
 ---
 
@@ -34,16 +34,20 @@ No prices in the catalogue. Each item links to the website page. Use a real phot
 
 | Item | Description | Link |
 |---|---|---|
-| Permanent placement | We find and screen candidates. The person joins your rolls. One-time fee: [fee to confirm]. Replacement terms: [replacement terms to confirm]. | https://www.lifelineplacements.com/guides/contract-vs-permanent-vs-payroll-staffing/ |
-| Contract staffing | Staff stay on the agency's rolls. Monthly invoice based on attendance. Wages, PF and ESI handling: [compliance scope to confirm]. | https://www.lifelineplacements.com/guides/contract-vs-permanent-vs-payroll-staffing/ |
-| Bulk hiring | 20, 50 or more workers in planned joining batches. Largest order supported: [capacity to confirm]. | https://www.lifelineplacements.com/guides/bulk-hiring-checklist/ |
-| Payroll staffing (only if the owner confirms the service) | You choose the person; we keep them on our payroll. [payroll service to confirm] | https://www.lifelineplacements.com/guides/contract-vs-permanent-vs-payroll-staffing/ |
-| Factory and manufacturing staff | Helpers, operators, packers, loaders and quality checkers, including Sriperumbudur and Oragadam. | https://www.lifelineplacements.com/industries/manufacturing/ |
-| Housekeeping and office staff | Receptionists, office assistants, admin and housekeeping staff. | https://www.lifelineplacements.com/industries/office-staff/ |
-| Hospital and clinic support staff | Front office, billing, ward assistants, patient care attendants and housekeeping. | https://www.lifelineplacements.com/industries/hospitals-clinics/ |
-| Retail and showroom staff | Sales, billing and store helpers, including sale-season staff. | https://www.lifelineplacements.com/industries/retail-showrooms/ |
-| BPO and call centre staff | Telecallers, voice and non-voice process staff and team leaders. | https://www.lifelineplacements.com/industries/bpo-call-centres/ |
-| Warehouse and e-commerce staff | Pickers, packers, loaders and inventory staff for peaks and regular work. | https://www.lifelineplacements.com/industries/logistics-warehousing/ |
+| Contract staffing | Staff stay on our payroll. One monthly invoice. We handle wages, PF and ESI. | https://www.lifelinecrew.in/services/contract-staffing/ |
+| Bulk hiring | Many people for one start date, in planned joining batches. Largest order supported: [capacity to confirm]. | https://www.lifelinecrew.in/services/bulk-hiring/ |
+| Accounts staff | Accounts assistants, billing clerks and Tally data entry staff on contract or in bulk. | https://www.lifelinecrew.in/roles/accounts-staff/ |
+| Admin staff | Office administrators, data entry staff, document controllers and office assistants for offices, factories and campuses. | https://www.lifelinecrew.in/roles/admin-staff/ |
+| HR staff | HR executives, contract recruiters and time-office assistants for new sites, mass-hiring drives and daily attendance work. | https://www.lifelinecrew.in/roles/hr-staff/ |
+| Receptionists | Front desk staff for offices, hospitals, hotels, schools and showrooms, with leave relief on contract orders. | https://www.lifelinecrew.in/roles/receptionists/ |
+| Telecallers | Tamil, English and Hindi telecallers for BPOs, colleges, clinics and trading offices. | https://www.lifelinecrew.in/roles/telecallers/ |
+| Housekeeping staff | Office, factory, hospital and apartment cleaning crews, washroom attendants and pantry staff. | https://www.lifelinecrew.in/roles/housekeeping-staff/ |
+| House maids | House maids in groups of five or more for apartment associations, serviced residences and staff quarters. | https://www.lifelinecrew.in/roles/house-maids/ |
+| Hostel wardens | Resident, deputy and night wardens, women and men, for college, working and factory hostels. | https://www.lifelinecrew.in/roles/hostel-wardens/ |
+| Pickers and packers | Pickers, packers and sorters for warehouses, e-commerce hubs and factories, with extra crews for sale weeks. | https://www.lifelinecrew.in/roles/pickers-packers/ |
+| Helpers | Factory, loading, stores and office helpers. | https://www.lifelinecrew.in/roles/helpers/ |
+| Staff nurses | GNM and B.Sc nurses for hospitals, clinics and care homes. | https://www.lifelinecrew.in/roles/staff-nurses/ |
+| Elder care staff | Day, night and live-in attendants for elder care homes. | https://www.lifelinecrew.in/roles/elder-care-staff/ |
 
 ---
 
@@ -53,11 +57,11 @@ No prices in the catalogue. Each item links to the website page. Use a real phot
 
 > Hello, thank you for messaging Lifeline Crew.
 > Employers: please send 1) the role, 2) how many people, 3) by when, 4) city or site, 5) shift timing. We will reply shortly.
-> Looking for a job? Please see https://www.lifelineplacements.com/jobs/
+> Looking for a job? Please see https://www.lifelinecrew.in/jobs/
 >
 > வணக்கம்! Lifeline Crew-ஐ தொடர்பு கொண்டதற்கு நன்றி.
 > நிறுவனங்கள்: 1) என்ன வேலை, 2) எத்தனை பேர், 3) எப்போது தேவை, 4) ஊர் / இடம், 5) ஷிஃப்ட் நேரம் அனுப்புங்கள். விரைவில் பதில் அனுப்புகிறோம்.
-> வேலை தேடுபவர்கள்: https://www.lifelineplacements.com/jobs/ பார்க்கவும்.
+> வேலை தேடுபவர்கள்: https://www.lifelinecrew.in/jobs/ பார்க்கவும்.
 
 ### Away message (outside office hours)
 
@@ -119,7 +123,7 @@ Replace [Name], [role] and similar brackets every time. Use "Sir" or "Madam" as 
 
 **English**
 > Thank you. A few quick questions so we send the right people:
-> 1. Role: which job? (for example helper, machine operator, packer, telecaller, receptionist, housekeeping)
+> 1. Role: which job? (accounts, admin, HR, reception, telecaller, housekeeping, house maid, hostel warden, picker, packer, helper, staff nurse, elder care)
 > 2. How many people?
 > 3. By when should they join?
 > 4. City or site location?
@@ -146,8 +150,8 @@ Fill every bracket. Remove any "included" line the owner has not confirmed.
 > Role: [role]
 > Number of people: [number]
 > Location and shift: [site], [shift]
-> Hiring model: [permanent placement / contract staffing / bulk hiring]
-> Rate: [rate] per [person per month / placement] + GST at 18%
+> Hiring model: [contract staffing / bulk hiring]
+> Rate: [rate] per [person per month] + GST at 18%
 > Wage in hand to each worker: [wage] (contract staffing only)
 > Included: sourcing and screening, interview scheduling, joining documents, [PF and ESI registration and monthly payment: confirm], [monthly attendance-based invoice: confirm]
 > Replacement: [replacement terms to confirm]
@@ -242,11 +246,11 @@ Send it to every client, whether or not you think they are happy. No gifts, disc
 Internal note (do not send): job-seeker fee policy is **[candidate fee policy to confirm]**. Do not discuss fees. Never ask for or accept money. Do not collect documents on WhatsApp.
 
 **English**
-> Hello, thank you for your message. This number is mainly for companies hiring staff. Please see current openings and apply here: https://www.lifelineplacements.com/jobs/
+> Hello, thank you for your message. This number is mainly for companies hiring staff. Please see current openings and apply here: https://www.lifelinecrew.in/jobs/
 > We do not ask for any payment on WhatsApp.
 
 **Tamil**
-> வணக்கம், உங்கள் மெசேஜுக்கு நன்றி. இந்த எண் முக்கியமாக ஆட்கள் தேவைப்படும் நிறுவனங்களுக்கானது. தற்போதைய வேலை வாய்ப்புகளைப் பார்த்து இங்கே விண்ணப்பிக்கவும்: https://www.lifelineplacements.com/jobs/
+> வணக்கம், உங்கள் மெசேஜுக்கு நன்றி. இந்த எண் முக்கியமாக ஆட்கள் தேவைப்படும் நிறுவனங்களுக்கானது. தற்போதைய வேலை வாய்ப்புகளைப் பார்த்து இங்கே விண்ணப்பிக்கவும்: https://www.lifelinecrew.in/jobs/
 > WhatsApp-ல் நாங்கள் எந்த பணமும் கேட்பதில்லை.
 
 Label **Job seeker**. Do not count job seekers as leads in the weekly report.
@@ -257,10 +261,10 @@ Label **Job seeker**. Do not count job seekers as leads in the weekly report.
 
 The website adds a Ref line to every WhatsApp message it opens (see `09-lead-tracking.md`). The first part is the source; the second is the landing page. The brief's example and the format the site actually writes:
 
-`Ref: web/organic /industries/pharma/` (brief's example)
-`Ref: organic/google.com /industries/pharma/` (format written by `/assets/site.js`)
+`Ref: web/organic /industries/manufacturing/` (brief's example)
+`Ref: organic/google.com /industries/manufacturing/` (format written by `/assets/site.js`)
 
-Both mean the same thing: Source = Organic, Landing page = /industries/pharma/.
+Both mean the same thing: Source = Organic, Landing page = /industries/manufacturing/.
 
 ### How to log it
 1. Copy the Ref line into the lead sheet the moment the chat arrives. Clients sometimes delete it, so do it before you reply.

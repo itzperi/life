@@ -3,12 +3,12 @@
 // bodyHtml is trusted HTML; {{TOKENS}} resolve through src/config.js.
 module.exports = [
   {
-    slug: 'get-helpers-in-48-hours',
-    q: 'How can I get helpers and loaders within 48 hours in Tamil Nadu?',
+    slug: 'get-helpers-in-48-hours', revised: true,
+    q: 'How can I get helpers and packers within 48 hours in Tamil Nadu?',
     primaryKeyword: 'helpers within 48 hours chennai',
     title: 'Get Helpers in 48 Hours in Chennai & Tamil Nadu | Lifeline',
-    description: 'Lifeline Crew supplies helpers, loaders and packers within 48 hours of a confirmed requirement, and skilled staff in 7 days. WhatsApp your headcount now.',
-    answer: 'Send Lifeline Crew the role, headcount, work location, shift and daily or monthly wage on WhatsApp at +91 99622 99076. Once the requirement and quote are agreed in writing, Lifeline Crew supplies helpers, loaders and packers within 48 hours, and skilled roles such as operators, nurses and accounts staff within 7 days.',
+    description: 'Lifeline Crew supplies helpers, pickers and packers within 48 hours of a confirmed requirement, and office staff in 7 days. WhatsApp your headcount now.',
+    answer: 'Send Lifeline Crew the role, headcount, work location, shift and daily or monthly wage on WhatsApp at +91 99622 99076. Once the requirement and quote are agreed in writing, Lifeline Crew supplies helpers, pickers and packers within 48 hours, and skilled roles such as accounts, HR and telecalling staff within 7 days.',
     bodyHtml: `
 <h2 id="what-to-send">What should I send to get staff fastest?</h2>
 <p><strong>Five details let us start sourcing the same day: the role, how many people, the work location with a map pin, the shift timing, and the wage. Add whether you provide transport, food or a room. Missing wages and unclear shifts are the most common reasons a 48-hour order slips.</strong></p>
@@ -22,13 +22,13 @@ module.exports = [
 <h2 id="timeline">What happens in the 48 hours?</h2>
 <div class="tbl"><table><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody>
 <tr><td>Hour 0</td><td>You send the requirement on WhatsApp or call</td></tr>
-<tr><td>Same day</td><td>We confirm wage, shift, model and our charges in writing</td></tr>
+<tr><td>Same day</td><td>We confirm wage, shift, contract length and our charges in writing</td></tr>
 <tr><td>Within 48 hours</td><td>Helpers report at your gate</td></tr>
 <tr><td>After joining</td><td>Replacements for no-shows and early leavers, under the terms in your quote</td></tr>
 </tbody></table></div>
 <p class="meta">The 48-hour and 7-day turnarounds are Lifeline Crew's own confirmed timelines (Nov 2026), counted from written agreement on the requirement.</p>
 <h2 id="skilled">Why do skilled roles take 7 days?</h2>
-<p><strong>Skilled roles need screening that helpers do not: trade tests for operators and welders, registration checks for nurses and pharmacists, typing or voice tests for BPO and office staff, and notice periods for people already employed. Seven days lets us send screened profiles rather than whoever is free today.</strong></p>`,
+<p><strong>Skilled roles need screening that helpers do not: a Tally or Excel test for accounts staff, a typing test for admin staff, a voice sample for telecallers, reference calls for wardens, and notice periods for people already employed. Seven days lets us send screened profiles rather than whoever is free today.</strong></p>`,
     faqs: [
       { q: 'Do you supply helpers outside Chennai within 48 hours?', a: 'Lifeline Crew serves all Tamil Nadu districts from its Chennai office. The 48-hour timeline applies to helper roles once the requirement is agreed. For distant districts, tell us early whether you provide a room or transport, because that decides how quickly people from other towns can join.' },
     ],
@@ -63,7 +63,7 @@ module.exports = [
       { name: 'Occupational Safety, Health and Working Conditions Code, 2020 (India Code)', url: 'https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf' },
       { name: 'Ministry of Labour and Employment, Labour Codes', url: 'https://labour.gov.in/' },
     ],
-    related: { guides: ['how-to-choose-a-manpower-agency', 'contract-vs-permanent-vs-payroll-staffing'], industries: ['manufacturing', 'automobile'], services: ['contract-staffing'] },
+    related: { guides: ['how-to-choose-a-manpower-agency'], industries: ['manufacturing', 'logistics-warehousing'], services: ['contract-staffing'] },
   },
   {
     slug: 'who-pays-pf-esi-contract-workers',
@@ -97,7 +97,7 @@ module.exports = [
       { name: 'Employees\' Provident Fund Organisation', url: 'https://www.epfindia.gov.in/' },
       { name: 'Employees\' State Insurance Corporation', url: 'https://www.esic.gov.in/' },
     ],
-    related: { guides: ['staffing-cost-tamil-nadu'], industries: ['logistics-warehousing', 'textile-garments'], services: ['contract-staffing', 'payroll-outsourcing'] },
+    related: { guides: ['staffing-cost-tamil-nadu'], industries: ['logistics-warehousing', 'manufacturing'], services: ['contract-staffing'] },
   },
   {
     slug: 'monthly-compliance-documents-contractor',
@@ -173,7 +173,7 @@ module.exports = [
     related: { guides: ['bulk-hiring-checklist'], industries: ['mobile-phone-manufacturing', 'bpo-call-centres'], services: ['contract-staffing', 'bulk-hiring'] },
   },
   {
-    slug: 'fixed-term-employment-vs-contract-staffing',
+    slug: 'fixed-term-employment-vs-contract-staffing', revised: true,
     q: 'Fixed-term employment or contract staffing: which is better under the labour codes?',
     primaryKeyword: 'fixed term employment vs contract staffing',
     title: 'Fixed-Term Employment vs Contract Staffing (Labour Codes)',
@@ -190,14 +190,14 @@ module.exports = [
 <tr><td>Fits</td><td>Projects of 6-24 months needing skilled people</td><td>Volume roles, seasonal peaks, high churn</td></tr>
 </tbody></table></div>
 <h2 id="mix">Can I combine both?</h2>
-<p><strong>Yes. Many employers hire supervisors and skilled operators on fixed-term contracts and run helpers and packers through contract staffing. Lifeline Crew can recruit fixed-term hires through permanent placement, so they join your payroll, and supply the volume roles on contract.</strong></p>
+<p><strong>Yes. Many employers hire a few key people on fixed-term contracts themselves and take helpers, packers, housekeeping and front-office staff through contract staffing. Lifeline Crew supplies the contract side: the workers stay on our payroll, and you get one monthly invoice.</strong></p>
 <p class="meta">As of Nov 2026, under the Code on Social Security and the Industrial Relations Code. General information, not legal advice.</p>`,
     faqs: [],
     sources: [{ name: 'Ministry of Labour and Employment, Labour Codes', url: 'https://labour.gov.in/' }],
-    related: { guides: ['contract-vs-permanent-vs-payroll-staffing'], industries: ['it-companies', 'pharma'], services: ['permanent-placement', 'contract-staffing'] },
+    related: { guides: ['staffing-cost-tamil-nadu'], industries: ['office-staff', 'manufacturing'], services: ['contract-staffing', 'bulk-hiring'] },
   },
   {
-    slug: 'hiring-migrant-workers-tamil-nadu',
+    slug: 'hiring-migrant-workers-tamil-nadu', revised: true,
     q: 'What must an employer provide when hiring workers from other states in Tamil Nadu?',
     primaryKeyword: 'inter state migrant workers rules tamil nadu',
     title: 'Hiring Workers From Other States in Tamil Nadu: 2026 Rules',
@@ -214,12 +214,14 @@ module.exports = [
 <h2 id="practical">What helps migrant workers stay?</h2>
 <p><strong>Accommodation, food the workers are used to, and a supervisor who speaks their language matter more than wage differences of a few hundred rupees. A room near the unit and a supervisor who speaks the workers' language often decide whether a migrant crew stays past the first month.</strong></p>
 <p class="meta">As of Nov 2026. Sources differ on whether a separate displacement allowance survives under the Code; the enacted Code's migrant-worker sections list none. General information, not legal advice.</p>`,
-    faqs: [],
+    faqs: [
+      { q: 'What should be ready before a crew from another state arrives?', a: 'Beds, water and a cooking or mess arrangement for the first night, a named person to meet them at the station, and a sheet that shows the wage, deductions and pay date in their language. Collect ID, bank and nominee details on day one, so that PF and ESI enrolment is not delayed.' },
+    ],
     sources: [{ name: 'Occupational Safety, Health and Working Conditions Code, 2020 (India Code)', url: 'https://www.indiacode.nic.in/bitstream/123456789/22041/1/2020-37.pdf' }],
-    related: { guides: ['bulk-hiring-checklist'], industries: ['textile-garments', 'manufacturing'], services: ['contract-staffing', 'bulk-hiring'] },
+    related: { guides: ['bulk-hiring-checklist'], industries: ['manufacturing', 'logistics-warehousing'], services: ['contract-staffing', 'bulk-hiring'] },
   },
   {
-    slug: 'agency-vs-job-portal-blue-collar',
+    slug: 'agency-vs-job-portal-blue-collar', revised: true,
     q: 'Manpower agency or job portal: which is better for hiring blue-collar staff?',
     primaryKeyword: 'manpower agency vs job portal',
     title: 'Manpower Agency vs Job Portal for Blue-Collar Hiring in TN',
@@ -232,13 +234,13 @@ module.exports = [
 <tr><td>Your team's time</td><td>Calling, screening, follow-up</td><td>Interview and select only</td></tr>
 <tr><td>No-shows and early exits</td><td>You re-advertise</td><td>The agency replaces under agreed terms</td></tr>
 <tr><td>Payroll and PF</td><td>Yours</td><td>The agency's, on contract staffing</td></tr>
-<tr><td>Cost</td><td>Subscription or per-post fee</td><td>Placement fee, or a monthly service charge</td></tr>
+<tr><td>Cost</td><td>Subscription or per-post fee</td><td>A service charge on top of wages</td></tr>
 <tr><td>Fits</td><td>A few hires, with an in-house HR team</td><td>Bulk, urgent or high-churn roles</td></tr>
 </tbody></table></div>
 <h2 id="both">Should I use both?</h2>
 <p><strong>Many employers do. They post skilled openings on portals and send volume, urgent and replacement-heavy roles to an agency. If your HR team spends more time chasing no-shows than interviewing, that role belongs with an agency.</strong></p>`,
     faqs: [],
     sources: [],
-    related: { guides: ['how-to-choose-a-manpower-agency'], industries: ['logistics-warehousing', 'retail-showrooms'], services: ['contract-staffing', 'permanent-placement'] },
+    related: { guides: ['how-to-choose-a-manpower-agency'], industries: ['logistics-warehousing', 'retail-showrooms'], services: ['contract-staffing', 'bulk-hiring'] },
   },
 ];

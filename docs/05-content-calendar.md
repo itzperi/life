@@ -2,6 +2,8 @@
 
 Owner: marketing operations. Last updated 12 Nov 2026. Follows `00-facts-and-rules.md`.
 
+> **Scope change, 30 Dec 2026:** the site now covers only contract and bulk supply of the 12 listed roles (see `00-facts-and-rules.md`). Do not publish items about pharma, spas and salons, garment tailors, machine operators, IT recruitment, permanent placement or payroll staffing, including #3, #19, #27, #29, #30, #31 and #48. Their target pages have been removed.
+
 ## How this calendar works
 
 - **Three items a week:** (a) a LinkedIn post that is also used as a Google Business Profile post, (b) a website article or a guide refresh, (c) a short video for YouTube Shorts and Instagram/Facebook Reels, in Tamil or English.

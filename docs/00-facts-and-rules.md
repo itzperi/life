@@ -6,8 +6,10 @@ Every page, document and agent works from this file. Last updated 12 Nov 2026.
 - Brand name: **Lifeline Crew**
 - Business: manpower supply and recruitment for employers (B2B first; job seekers second)
 - Phone and WhatsApp (identical everywhere): **+91 99622 99076**, `tel:+919962299076`, `https://wa.me/919962299076`
-- Industries served: IT companies; BPO and call centres; general offices; manufacturing; automobile; pharma; textile; showrooms and retail; spas and salons; hospitals and clinics; hostels; service apartments; e-commerce; logistics; mobile-phone manufacturing
-- Hiring models: permanent placement, contract staffing, bulk hiring
+- **Scope set by the owner on 30 Dec 2026 (overrides older lists below and in other documents):** contract and bulk manpower supply only, for these 14 roles only: Accounts, Admin, HR, Reception, Telecaller; Housekeeping, House Maid, Security, Hostel Warden, Picker, Packer, Helper; Elder care, Staff nurse. Target: all 38 Tamil Nadu districts. Security stays off the website until the PSARA licence number is given.
+- Workplaces served (10 pages): BPOs and call centres; offices; factories; showrooms; hospitals and clinics; hostels and service apartments; e-commerce; warehouses; IT parks; apartments. These pages offer only the roles above.
+- Older list, no longer used: IT companies; BPO and call centres; general offices; manufacturing; automobile; pharma; textile; showrooms and retail; spas and salons; hospitals and clinics; hostels; service apartments; e-commerce; logistics; mobile-phone manufacturing
+- Services: contract staffing and bulk hiring. Permanent placement and payroll outsourcing were removed on 30 Dec 2026
 - Geography: all Tamil Nadu. Chennai first (OMR, Guindy, Ambattur, Porur, Sriperumbudur, Oragadam, Tambaram, T Nagar, Anna Nagar), then the other districts
 
 ## B. Facts the business has published itself (owner's website, Google Business Profile, directories). To be re-confirmed
@@ -43,6 +45,7 @@ The build turns each token into a visible yellow "[to confirm]" chip until the o
 7. Under every question heading, start with a direct answer of 40 to 60 words, then add detail.
 8. Each industry or city page must say something specific that no other page says. Do not write near-duplicate pages from a template.
 9. Every page ends with a next step: Call or WhatsApp +91 99622 99076.
+11. **Only the 14 roles, only contract and bulk.** Do not offer operators, technicians, trades, drivers, cooks, sales staff, IT staff, permanent placement or payroll outsourcing. Local facts about an industry may stay as background. `npm run check` fails if an off-list role or service appears. Nurses and elder care staff are for organisations that order five or more people, not for single homes. Do not build role x district pages: they would be doorway pages.
 10. Statutory figures (EPF, ESI, wages, labour codes) must carry an "as of" date and a source.
 
 ## E. Regulatory context (verify before quoting; as of Nov 2026)

@@ -21,7 +21,7 @@ module.exports = [
 ${table(h)}
 <p>The 10% line shows the arithmetic. It is not Lifeline's price. Our fee is {{FEE}}.</p>
 <h2 id="higher">What makes the charge higher?</h2>
-<ul><li><strong>Hospitals.</strong> They have their own, higher minimum wage order.</li><li><strong>Seven-day sites.</strong> Each post needs one-sixth more people to cover weekly offs.</li><li><strong>Night or split shifts.</strong> Transport and an allowance are usually needed to keep people.</li><li><strong>Skills.</strong> Machine operators and supervisors earn above the sweeper rate.</li><li><strong>Materials.</strong> Chemicals, consumables and scrubbing machines, if the agency buys them.</li></ul>
+<ul><li><strong>Hospitals.</strong> They have their own, higher minimum wage order.</li><li><strong>Seven-day sites.</strong> Each post needs one-sixth more people to cover weekly offs.</li><li><strong>Night or split shifts.</strong> Transport and an allowance are usually needed to keep people.</li><li><strong>Skills.</strong> Crew leads and people trained on cleaning machines earn above the sweeper rate.</li><li><strong>Materials.</strong> Chemicals, consumables and scrubbing machines, if the agency buys them.</li></ul>
 <h2 id="cheap">Why are some quotes much lower?</h2>
 <p><strong>A quote below ${rs(h.base)} per person before charge and GST has left something out: the full minimum wage, PF, bonus, gratuity or the full 26 days. Ask for the breakup in writing. If dues go unpaid, the claim can reach you as the principal employer, so a low price can become an expensive one.</strong></p>
 <p>Per-square-foot prices are hard to check. Ask how many people, for how many hours, stand behind the rate.</p>
@@ -73,7 +73,7 @@ ${[3.85, 5, 8, 10, 15].map((p) => `<tr><td>${p}%</td><td>${n(h.base * p / 100)}<
 <p class="meta">Checked 30 December 2026. General information, not legal or financial advice.</p>`,
     faqs: [{ q: 'Is the service charge calculated on wages or on the total bill?', a: 'Contracts differ. Some apply it to wages only, others to wages plus PF, ESI and bonus. Eight percent on the larger base can cost more than nine percent on the smaller one. Ask for the rupee amount per person and compare that figure between agencies.' }],
     sources: [{ name: 'Department of Expenditure: clarification on manpower outsourcing contracts based on minimum wages, January 2024', url: 'https://doe.gov.in/files/circulars_document/Manpower_Outsourcing_contracts_based_on_minimum_wages_Clarification_reg.pdf' }, { name: 'The Tribune: manpower outsourcing service charge raised up to 7% by Centre, January 2023', url: 'https://www.tribuneindia.com/news/chandigarh/manpower-outsourcing-service-charge-raised-up-to-7-by-centre-470807' }, GO.shops],
-    related: { services: ['contract-staffing', 'payroll-outsourcing'], guides: ['staffing-cost-tamil-nadu', 'how-to-choose-a-manpower-agency'], industries: ['manufacturing'] },
+    related: { services: ['contract-staffing', 'bulk-hiring'], guides: ['staffing-cost-tamil-nadu', 'how-to-choose-a-manpower-agency'], industries: ['manufacturing'] },
     links: [['/resources/manpower-quotation-format/', 'Manpower quotation format'], ['/resources/minimum-wages-tamil-nadu/', 'Tamil Nadu minimum wages']],
   },
   {
@@ -97,7 +97,7 @@ ${[3.85, 5, 8, 10, 15].map((p) => `<tr><td>${p}%</td><td>${n(h.base * p / 100)}<
 <p>Yes, with limits we state openly. We have no Coimbatore office. We recruit by phone and video, and you make the final selection at your site. For daily problems, you need a working supervisor in the crew, and we recommend naming that person first.</p>
 <p class="meta">The two-week plan is our advice for scheduling, not a promise. We confirm dates in writing for each order. Checked 30 December 2026.</p>`,
     faqs: [{ q: 'What is the smallest bulk order for Coimbatore?', a: 'Five people at one time. Below about ten, the cost of a selection day is spread over few people, so it helps to add other roles such as helpers, pantry staff or a receptionist. Orders of 30 or more are better split into two joining dates.' }],
-    sources: [GO.shops, GO.list], related: { services: ['bulk-hiring', 'contract-staffing'], guides: ['bulk-hiring-checklist'], industries: ['hospitals-clinics', 'textile-garments'] },
+    sources: [GO.shops, GO.list], related: { services: ['bulk-hiring', 'contract-staffing'], guides: ['bulk-hiring-checklist'], industries: ['hospitals-clinics', 'manufacturing'] },
     links: [['/cities/coimbatore/housekeeping/', 'Housekeeping services in Coimbatore'], ['/cities/coimbatore/', 'Manpower supply in Coimbatore']],
   },
 ];

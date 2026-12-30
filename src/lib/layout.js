@@ -37,6 +37,8 @@ const ICON = {
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.3-1.4-.6-.6-1.1-1.3-1.2-1.5-.1-.2 0-.4.1-.5l.4-.4.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
   logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0d9488"/><path d="M5 17h5l2.5-6 4 11 3-8 1.5 3H27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  nurse: sv('<path d="M6 9l1-5h10l1 5"/><path d="M12 5v3M10.5 6.5h3"/><path d="M7 9a5 5 0 0 0 10 0"/><path d="M4 21a8 6 0 0 1 16 0"/>'),
+  heart: sv('<path d="M12 20s-7-4.5-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5c0 5-7 9.5-7 9.5z"/>'),
   laptop: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'),
   headset: sv('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'),
   briefcase: sv('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
@@ -65,7 +67,7 @@ const ICON = {
 };
 ICON.home = sv('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>');
 ICON.download = sv('<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>');
-const INDUSTRY_ICON = { 'it-parks-offices': 'home', 'apartments-gated-communities': 'home', 'it-companies': 'laptop', 'bpo-call-centres': 'headset', 'office-staff': 'briefcase', manufacturing: 'factory', automobile: 'car', pharma: 'flask', 'textile-garments': 'shirt', 'retail-showrooms': 'bag', 'spas-salons': 'scissors', 'hospitals-clinics': 'hospital', 'hostels-service-apartments': 'bed', ecommerce: 'box', 'logistics-warehousing': 'truck', 'mobile-phone-manufacturing': 'mobile' };
+const INDUSTRY_ICON = { 'it-parks-offices': 'home', 'apartments-gated-communities': 'home', 'bpo-call-centres': 'headset', 'office-staff': 'briefcase', manufacturing: 'factory', 'retail-showrooms': 'bag', 'hospitals-clinics': 'hospital', 'hostels-service-apartments': 'bed', ecommerce: 'box', 'logistics-warehousing': 'truck' };
 const indIcon = (slug) => ICON[INDUSTRY_ICON[slug] || 'briefcase'];
 
 // ---------- WhatsApp and call links ----------
@@ -81,25 +83,28 @@ const waChip = (loc, label, text) => `<a class="chip" href="${esc(waHref(text))}
 
 // What an employer can ask for in one tap. Used by the floating picker, the home hero and the contact page.
 const PICKER = [
-  ['Factory workers & operators', waNeed('factory workers / machine operators')],
-  ['BPO & call-centre agents', waNeed('BPO / call-centre agents', '\nLanguage: ')],
-  ['Office & front-desk staff', waNeed('office / front-desk staff')],
   ['Housekeeping staff', waNeed('housekeeping staff')],
-  ['Hospital & clinic staff', waNeed('hospital / clinic staff (nurses, ward staff, front office)')],
-  ['Retail & showroom staff', waNeed('retail / showroom staff')],
-  ['Warehouse & delivery staff', waNeed('warehouse / logistics staff')],
-  ['Spa & salon staff', waNeed('spa / salon staff')],
+  ['Helpers', waNeed('helpers')],
+  ['Pickers', waNeed('pickers')],
+  ['Packers', waNeed('packers')],
+  ['House maids', waNeed('house maids')],
+  ['Hostel wardens', waNeed('hostel wardens')],
+  ['Staff nurses', waNeed('staff nurses', '\nDepartment: ')],
+  ['Elder care staff', waNeed('elder care staff')],
+  ['Accounts staff', waNeed('accounts staff')],
+  ['Admin staff', waNeed('admin staff')],
+  ['HR staff', waNeed('HR staff')],
+  ['Receptionists', waNeed('receptionists')],
+  ['Telecallers', waNeed('telecallers', '\nLanguage: ')],
 ];
 const PICKER_MODELS = [
-  ['Permanent hire', 'Hi Lifeline Crew, I want to hire permanent staff.\nRole: \nHow many: \nLocation: \nJoining by: '],
   ['Contract staff', 'Hi Lifeline Crew, I need contract staff on your payroll.\nRole: \nHow many: \nLocation: \nDuration: '],
-  ['Bulk hiring drive', 'Hi Lifeline Crew, I need bulk hiring.\nRoles: \nTotal headcount: \nLocation: \nStart date: '],
-  ...(C.payrollOutsourcing ? [['Payroll outsourcing', 'Hi Lifeline Crew, I want payroll outsourcing.\nNumber of employees: \nLocation: ']] : []),
+  ['Bulk hiring', 'Hi Lifeline Crew, I need bulk hiring.\nRoles: \nTotal headcount: \nLocation: \nStart date: '],
 ];
 function pickerChips(loc, context) {
   const first = context ? waChip(loc, context.label, context.text).replace('class="chip"', 'class="chip chip-hot"') : '';
   return `<div class="chips">${first}${PICKER.map(([l, m]) => waChip(loc, l, m)).join('')}</div>
-<p class="chips-h">Or by hiring model</p><div class="chips">${PICKER_MODELS.map(([l, m]) => waChip(loc, l, m)).join('')}</div>`;
+<p class="chips-h">Or by service</p><div class="chips">${PICKER_MODELS.map(([l, m]) => waChip(loc, l, m)).join('')}</div>`;
 }
 
 // ---------- Crew request composer ----------
@@ -196,22 +201,22 @@ function footer(context) {
   const inds = require('../data/industries');
   const cities = require('../data/cities');
   const roles = require('../data/roles');
-  const services = require('../data/services').filter((s) => s.slug !== 'payroll-outsourcing' || C.payrollOutsourcing);
+  const services = require('../data/services');
   return `<footer class="ftr"><div class="wrap">
 <div class="ftr-cta"><div><h2>Tell us who you need. We'll take it from there.</h2><p>Role, headcount, location and date. One WhatsApp message is enough to start.</p></div><div class="cta-row">${waBtn('footer_cta', DEFAULT_WA, 'WhatsApp ' + C.phoneDisplay)}${callBtn('footer_cta', 'Call now', 'btn-ghost-light')}</div></div>
 <div class="cols4">
 <div>
 <a class="logo logo-light" href="/">${ICON.logo}<span>Lifeline<b>Crew</b></span></a>
-<p>Manpower supply and recruitment for employers across Tamil Nadu.</p>
+<p>Contract and bulk manpower supply for employers across Tamil Nadu.</p>
 <p class="ta" lang="ta">தமிழ்நாடு முழுவதும் நிறுவனங்களுக்கு நம்பகமான பணியாளர்கள்.</p>
 <address>${ICON.pin}<span>${addressHtml()}</span></address>
 <p class="ftr-contact"><a href="tel:${C.tel}" data-loc="footer">${ICON.phone}${C.phoneDisplay}</a><a href="${esc(waHref())}" data-loc="footer">${ICON.wa}Chat on WhatsApp</a><a href="mailto:${C.email}">${ICON.chat}${C.email}</a></p>
 ${C.googleRating ? `<p class="ftr-rating">${ICON.star}<span><strong>${C.googleRating.rating}</strong> on Google · ${C.googleRating.count} reviews <small>(as of ${C.googleRating.asOf})</small></span></p>` : ''}
 </div>
 <div><h2>Services</h2><ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}<li><a href="/services/">All services</a></li></ul>
-<h2>Roles</h2><ul>${roles.slice(0, 5).map((r) => `<li><a href="/roles/${r.slug}/">${esc(r.name)}</a></li>`).join('')}<li><a href="/roles/">All roles</a></li></ul>
+<h2>Roles</h2><ul>${roles.map((r) => `<li><a href="/roles/${r.slug}/">${esc(r.name)}</a></li>`).join('')}<li><a href="/roles/">All roles</a></li></ul>
 <h2>More</h2><ul><li><a href="/answers/">Staffing questions answered</a></li><li><a href="/guides/">Hiring guides</a></li><li><a href="/resources/">Rates and formats</a></li><li><a href="/ta/" lang="ta" hreflang="ta-IN">தமிழில் படிக்க</a></li><li><a href="/jobs/">Jobs (for job seekers)</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-<div><h2>Industries</h2><ul>${inds.slice(0, 9).map((i) => `<li><a href="/industries/${i.slug}/">${esc(i.name)}</a></li>`).join('')}<li><a href="/industries/">All industries</a></li></ul></div>
+<div><h2>Industries</h2><ul>${inds.map((i) => `<li><a href="/industries/${i.slug}/">${esc(i.name)}</a></li>`).join('')}<li><a href="/industries/">All industries</a></li></ul></div>
 <div><h2>Cities</h2><ul>${cities.slice(0, 9).map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="/cities/">All cities</a></li></ul></div>
 </div>
 <p class="copy">© ${new Date(C.updated).getFullYear()} Lifeline Crew · Aminjikarai, Chennai · Site updated ${C.phase1Display}</p>
@@ -251,10 +256,10 @@ function orgNode(full) {
   };
   if (C.hours) node.openingHours = C.hours;
   if (full) {
-    const services = require('../data/services').filter((s) => s.slug !== 'payroll-outsourcing' || C.payrollOutsourcing);
-    node.description = 'Lifeline Crew is a Chennai-based manpower supply and recruitment agency. It supplies staff to employers across Tamil Nadu through permanent placement, contract staffing and bulk hiring.';
+    const services = require('../data/services');
+    node.description = 'Lifeline Crew is a Chennai-based manpower supply agency. It supplies contract and bulk manpower to employers across Tamil Nadu: accounts, admin, HR, reception and telecalling staff, housekeeping staff, house maids, hostel wardens, pickers, packers, helpers, staff nurses and elder care staff.';
     node.founder = { '@id': `${C.url}/about/#founder` };
-    node.knowsAbout = require('../data/industries').map((i) => i.name);
+    node.knowsAbout = ['Contract staffing', 'Bulk hiring', ...require('../data/roles').map((r) => r.name)];
     node.knowsLanguage = ['en', 'ta'];
     node.areaServed = [node.areaServed, ...require('../data/cities').map((c) => ({ '@type': 'City', name: c.name }))];
     node.contactPoint = [
