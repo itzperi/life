@@ -1,0 +1,23 @@
+﻿Manpower supply quotation
+"Agency name, address, GSTIN, PF code, ESI code"
+"Client, site address, local body, PIN code"
+Quotation date,,,Valid until
+
+Line,Basis,Rate,Role 1,Role 2,Role 3
+Role,Type the role name,,Helper,,
+Headcount,Type the number of people,,20,,
+Basic + DA per month,Type the wage. Example: Zone A minimum for a helper from 1 April 2026,,14044,,
+Employer PF,of basic + DA,12%,"=ROUND(D9*$C$10,0)","=ROUND(E9*$C$10,0)","=ROUND(F9*$C$10,0)"
+EDLI and PF admin charges,of basic + DA,1%,"=ROUND(D9*$C$11,0)","=ROUND(E9*$C$11,0)","=ROUND(F9*$C$11,0)"
+Employer ESI,of basic + DA,3.25%,"=ROUND(D9*$C$12,0)","=ROUND(E9*$C$12,0)","=ROUND(F9*$C$12,0)"
+"Bonus, minimum",of basic + DA,8.33%,"=ROUND(D9*$C$13,0)","=ROUND(E9*$C$13,0)","=ROUND(F9*$C$13,0)"
+Gratuity provision,of basic + DA,4.81%,"=ROUND(D9*$C$14,0)","=ROUND(E9*$C$14,0)","=ROUND(F9*$C$14,0)"
+Wage cost per person,Sum of the lines above,,=SUM(D9:D14),=SUM(E9:E14),=SUM(F9:F14)
+Service charge,Type your rate. 10% is only an example,10%,"=ROUND(D15*$C$16,0)","=ROUND(E15*$C$16,0)","=ROUND(F15*$C$16,0)"
+GST,on wage cost + service charge,18%,"=ROUND((D15+D16)*$C$17,0)","=ROUND((E15+E16)*$C$17,0)","=ROUND((F15+F16)*$C$17,0)"
+Invoice per person per month,,,=D15+D16+D17,=E15+E16+E17,=F15+F16+F17
+Invoice for all people per month,,,=D18*D8,=E18*E8,=F18*F8
+
+"Not included unless stated: overtime, leave and holiday wages, relief staff, uniform, transport, food, materials"
+"ESI applies up to Rs 21,000 a month. Check wage and contribution rates before you use this sheet."
+"Format by Lifeline Crew, https://www.lifelinecrew.in/resources/manpower-quotation-format/"

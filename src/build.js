@@ -1,12 +1,18 @@
-// Static site generator for lifelineplacements.com. Run: node src/build.js  -> writes ./dist
+// Static site generator for the Lifeline Crew site. Run: node src/build.js  -> writes ./dist
 const fs = require('fs');
 const path = require('path');
 const L = require('./lib/layout');
 const { composer, firstLower, C, esc, t, tok, plain, ICON, indIcon, waHref, waNeed, waChip, ctaRow, pickerChips, quoteForm, faqHtml, finalCta, page, faqNode, howToNode, waBtn, callBtn, addressHtml, mapsUrl } = L;
-const industries = require('./data/industries');
+const industries = [...require('./data/industries'), ...require('./data/industries-more')];
 const cities = require('./data/cities');
 const guides = require('./data/guides');
-const answers = require('./data/answers');
+const newAnswers = new Set(require('./data/answers-more').map((a) => a.slug));
+const answers = [...require('./data/answers'), ...require('./data/answers-more')];
+const citiesMore = require('./data/cities-more');
+const roles = require('./data/roles');
+const focusPages = require('./data/focus');
+const resources = require('./data/resources');
+const W = require('./data/wages');
 const services = require('./data/services').filter((s) => s.slug !== 'payroll-outsourcing' || C.payrollOutsourcing);
 
 const ROOT = path.join(__dirname, '..');
@@ -22,13 +28,18 @@ function write(rel, html) {
   fs.writeFileSync(file, html);
 }
 function emit(p, opts, meta) {
-  pages.push({ path: p, title: opts.title, description: opts.description, keyword: meta.keyword, type: meta.type, noindex: !!opts.noindex, faqs: meta.faqs || [], summary: meta.summary || '' });
+  pages.push({ path: p, title: opts.title, description: opts.description, keyword: meta.keyword, type: meta.type, noindex: !!opts.noindex, updated: opts.updated || C.updated, faqs: meta.faqs || [], summary: meta.summary || '' });
   write(p === '/' ? 'index.html' : p.replace(/^\//, '') + 'index.html', page({ path: p, ...opts }));
 }
 const indBySlug = Object.fromEntries(industries.map((i) => [i.slug, i]));
 const cityBySlug = Object.fromEntries(cities.map((c) => [c.slug, c]));
 const guideBySlug = Object.fromEntries(guides.map((g) => [g.slug, g]));
 const HOME = { name: 'Home', path: '/' };
+const roleBySlug = Object.fromEntries(roles.map((r) => [r.slug, r]));
+const newIndustries = new Set(require('./data/industries-more').map((i) => i.slug));
+// Child pages (city + role, industry + role) by parent slug, for links from the parent.
+const childrenOf = (type, slug) => focusPages.filter((f) => f.parent[0] === type && f.parent[1] === slug);
+const updated1 = `<p class="meta">${ICON.clock}Updated ${C.phase1Display} · Lifeline Crew, ${esc(C.address.locality)}, ${esc(C.address.city)}</p>`;
 const updated = `<p class="meta">${ICON.clock}Updated ${C.updatedDisplay} · Lifeline Crew, ${esc(C.address.locality)}, ${esc(C.address.city)}</p>`;
 const lc = (s) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
@@ -142,10 +153,13 @@ ${turnParts ? `<section class="board" aria-labelledby="board-h"><div class="wrap
 ${tnMap()}
 </div></section>
 
+<section class="alt" aria-labelledby="roles-h"><div class="wrap"><h2 id="roles-h">Hire by role</h2><p class="lead">Each role page shows what to put in the order, how to work out the headcount and what the law sets as the lowest wage.</p>
+${linkCards(roles, 'roles', (x) => ICON[x.icon], (x) => x.chips.slice(0, 3).join(', '))}</div></section>
+
 ${steps('')}
 
 <section id="quote-sec" class="quote-sec"><div class="wrap quote-grid">
-<div><h2>Prefer a form? Six fields, one WhatsApp message</h2><p class="lead">The form writes the message for you so nothing gets missed: industry, role, headcount, location, date and your name.</p>
+<div><h2>Prefer a form? Six fields, one WhatsApp message</h2><p class="lead">The form writes the message for you, so nothing gets missed: role, headcount, work location, start date, company and phone.</p>
 <ul class="ticks"><li>${ICON.shield}Written quote before you commit</li><li>${ICON.clock}Turnaround: ${tok('{{TURNAROUND}}')}</li><li>${ICON.users}Permanent, contract, bulk or payroll</li></ul></div>
 ${quoteForm({ id: 'quote' })}</div></section>
 
@@ -153,10 +167,12 @@ ${faqHtml(homeFaqs)}
 
 <section aria-labelledby="qa-h"><div class="wrap"><h2 id="qa-h">Quick answers before you hire</h2><p class="lead">Short, sourced answers to the questions employers ask us most.</p><ul class="qa-list">${answers.map((x) => `<li><a href="/answers/${x.slug}/"><span class="ct">${esc(x.q)}</span></a></li>`).join('')}</ul><p><a class="link" href="/answers/">All answers ${ICON.arrow}</a></p></div></section>
 
-<section class="alt"><div class="wrap"><h2>Hiring guides</h2><div class="grid grid-lg">${guides.map((g) => `<a class="card card-guide" href="/guides/${g.slug}/"><span class="ic">${ICON.book}</span><span class="ct">${esc(g.h1)}</span><small>${esc(g.description)}</small></a>`).join('')}</div></div></section>
+<section class="alt"><div class="wrap"><h2>Hiring guides</h2><div class="grid grid-lg">${guides.map((g) => `<a class="card card-guide" href="/guides/${g.slug}/"><span class="ic">${ICON.book}</span><span class="ct">${esc(g.h1)}</span><small>${esc(g.description)}</small></a>`).join('')}</div>
+<h2>Rates and formats</h2><ul class="links">${resources.map((r) => `<li><a href="/resources/${r.slug}/">${ICON.contract}${esc(r.name)}</a></li>`).join('')}</ul></div></section>
 
 ${finalCta(DEFAULT_WA())}`;
   emit('/', {
+    updated: C.phase1,
     title: 'Manpower Supply Agency in Tamil Nadu | Lifeline Crew',
     alternates: [['en-IN', '/'], ['ta-IN', '/ta/'], ['x-default', '/']],
     description: 'Lifeline Crew supplies factory, BPO, office, housekeeping, hospital and retail staff to employers across Tamil Nadu. WhatsApp +91 99622 99076 for a quote today.',
@@ -232,6 +248,12 @@ ${finalCta(DEFAULT_WA())}`,
 }, { keyword: 'staffing services tamil nadu', type: 'hub' });
 
 // ---------------- INDUSTRIES ----------------
+// Links from an industry page to its role pages and any child page.
+const indRoleLinks = (ind) => {
+  const l = [...childrenOf('industries', ind.slug).map((f) => [f.path, f.crumb]), ...roles.filter((r) => r.industries.includes(ind.slug)).map((r) => [`/roles/${r.slug}/`, r.name])];
+  return l.length ? `<section class="tight"><div class="wrap"><h2 class="h3">Role pages for ${esc(ind.name.toLowerCase())}</h2><ul class="links links-row">${l.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div></section>\n\n` : '';
+};
+
 for (const ind of industries) {
   const p = `/industries/${ind.slug}/`;
   const crumbs = [HOME, { name: 'Industries', path: '/industries/' }, { name: ind.name, path: p }];
@@ -242,7 +264,7 @@ for (const ind of industries) {
 <p class="ta" lang="ta">${esc(ind.tamil)}</p>
 <p class="summary">${t(ind.summary)}</p>
 ${ctaRow('hero', waText)}
-${updated}</div>
+${newIndustries.has(ind.slug) ? updated1 : updated}</div>
 ${composer({ loc: 'hero_role', title: `Request ${lc(ind.name)} staff`, roles: roleList(ind).slice(0, 8), ctx: `(${ind.name})` })}
 </div></section>
 
@@ -251,7 +273,7 @@ ${composer({ loc: 'hero_role', title: `Request ${lc(ind.name)} staff`, roles: ro
 <div class="grid grid-lg">${ind.roles.map((g) => `<div class="card role-card"><h3>${esc(g.group)}</h3><div class="chips chips-sm">${g.items.map((r) => waChip('role_card', r, waNeed(`${lc(r)} for ${ind.name}`))).join('')}</div></div>`).join('')}</div>
 </div></section>
 
-<section class="alt"><div class="wrap"><h2>Hiring models for ${esc(ind.name.toLowerCase())}</h2>
+${indRoleLinks(ind)}<section class="alt"><div class="wrap"><h2>Hiring models for ${esc(ind.name.toLowerCase())}</h2>
 <div class="tbl"><table><thead><tr><th>Model</th><th>When it fits</th><th>Example</th></tr></thead><tbody>
 ${ind.models.map((m) => { const s = services.find((x) => x.name.toLowerCase() === m.model.toLowerCase()); return `<tr><td><strong>${s ? `<a href="/services/${s.slug}/">${esc(m.model)}</a>` : esc(m.model)}</strong></td><td>${t(m.bestFor)}</td><td>${t(m.example)}</td></tr>`; }).join('')}
 </tbody></table></div>
@@ -277,6 +299,7 @@ ${faqHtml(ind.faqs, `${ind.name} hiring: questions employers ask`)}
 
 ${finalCta(waText, `Need ${ind.name.toLowerCase()} staff? Message us now.`)}`;
   emit(p, {
+    updated: newIndustries.has(ind.slug) ? C.phase1 : C.updated,
     title: ind.title, description: ind.description, body, crumbs, waContext: { label: `Staff for ${ind.name}`, text: waText },
     schema: [
       { '@type': 'Service', '@id': `${C.url}${p}#service`, name: ind.h1, serviceType: 'Manpower supply and recruitment', description: plain(ind.summary) || ind.description, provider: { '@id': `${C.url}/#org` }, areaServed: { '@type': 'State', name: 'Tamil Nadu' }, audience: { '@type': 'BusinessAudience', name: `${ind.name} employers` }, url: C.url + p,
@@ -288,6 +311,8 @@ ${finalCta(waText, `Need ${ind.name.toLowerCase()} staff? Message us now.`)}`;
 
 // ---------------- CITIES ----------------
 for (const c of cities) {
+  const more = citiesMore[c.slug]; const kids = childrenOf('cities', c.slug);
+  const cityFaqs = [...c.faqs, more.f];
   const p = `/cities/${c.slug}/`;
   const crumbs = [HOME, { name: 'Cities', path: '/cities/' }, { name: c.name, path: p }];
   const waText = waNeed(`staff in ${c.name}`, '\nRole: ').replace('\nWork location: ', '\nArea: ');
@@ -297,7 +322,7 @@ for (const c of cities) {
 <p class="ta" lang="ta">${esc(c.tamilName)}: நிறுவனங்களுக்கு பணியாளர்கள்</p>
 <p class="summary">${t(c.summary)}</p>
 ${ctaRow('hero', waText)}
-${updated}</div>
+${updated1}</div>
 ${composer({ loc: 'hero_role', title: `Request staff in ${c.name}`, roles: c.roles.slice(0, 8), city: c.name })}
 </div></section>
 
@@ -318,9 +343,12 @@ ${c.localNotes.map((x) => `<p>${t(x)}</p>`).join('')}
 ${c.slug !== 'chennai' ? `<p class="note">Lifeline Crew serves ${esc(c.name)} from our office in ${esc(C.address.locality)}, Chennai. Call or WhatsApp ${C.phoneDisplay}; we confirm the joining plan and timeline before you commit.</p>` : ''}
 </div></section>
 
-${steps('')}
+<section class="alt"><div class="wrap prose"><h2>${esc(more.h)}</h2>
+${more.p.map((x) => `<p>${t(x)}</p>`).join('')}
+${kids.map((k) => `<p><a class="link" href="${k.path}">${esc(k.crumb)} staff in ${esc(c.name)}: crew example and wages ${ICON.arrow}</a></p>`).join('')}
+</div></section>
 
-${faqHtml(c.faqs, `Hiring staff in ${c.name}: common questions`)}
+${faqHtml(cityFaqs, `Hiring staff in ${c.name}: common questions`)}
 
 <section class="quote-sec"><div class="wrap">${quoteForm({ city: c.name })}</div></section>
 
@@ -331,13 +359,208 @@ ${faqHtml(c.faqs, `Hiring staff in ${c.name}: common questions`)}
 
 ${finalCta(waText, `Need staff in ${c.name}? Message us now.`)}`;
   emit(p, {
+    updated: C.phase1,
     title: c.title, description: c.description, body, crumbs, waContext: { label: `Staff in ${c.name}`, text: waText },
     schema: [
       { '@type': 'Service', '@id': `${C.url}${p}#service`, name: c.h1, serviceType: 'Manpower supply and recruitment', description: plain(c.summary) || c.description, provider: { '@id': `${C.url}/#org` }, areaServed: { '@type': 'City', name: c.name, containedInPlace: { '@type': 'State', name: 'Tamil Nadu' } }, url: C.url + p },
-      faqNode(c.faqs),
+      faqNode(cityFaqs),
     ],
-  }, { keyword: c.primaryKeyword, type: 'city', faqs: c.faqs, summary: c.summary });
+  }, { keyword: c.primaryKeyword, type: 'city', faqs: cityFaqs, summary: c.summary });
 }
+
+// ---------------- ROLES ----------------
+const wageRow = (r) => {
+  const w = r.wage && W.SHOPS[r.wage]; if (!w) return '';
+  return `<section><div class="wrap prose"><h2>What is the minimum wage for ${esc(r.plural)} in Tamil Nadu?</h2>
+<div class="tbl"><table><thead><tr><th>Shops, offices and warehouses</th><th>Zone A</th><th>Zone B</th><th>Zone C</th><th>Zone D</th></tr></thead><tbody><tr><td>${esc(w.label)}</td>${w.z.map((v) => `<td>${W.rs(v)}</td>`).join('')}</tr></tbody></table></div>
+<p>${t(r.wageNote || '')}</p><p class="meta">Per month of 26 days, basic + DA, from 1 April 2026. Zone A is corporations and special grade municipalities. Full table, zones and Government Orders: <a href="/resources/minimum-wages-tamil-nadu/">Tamil Nadu minimum wages</a>.</p></div></section>`;
+};
+const serviceNode = (p, name, desc, area) => ({ '@type': 'Service', '@id': `${C.url}${p}#service`, name, serviceType: 'Manpower supply', description: desc, provider: { '@id': `${C.url}/#org` }, areaServed: area, audience: { '@type': 'BusinessAudience', name: 'Employers ordering five or more staff' }, url: C.url + p });
+const TN = { '@type': 'State', name: 'Tamil Nadu' };
+for (const r of roles) {
+  const p = `/roles/${r.slug}/`;
+  const waText = waNeed(r.plural);
+  const links = [...r.links, ...r.industries.map((s) => indBySlug[s]).filter(Boolean).map((i) => [`/industries/${i.slug}/`, i.name])].filter((x, i, a) => a.findIndex((y) => y[0] === x[0]) === i);
+  const body = `<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="ic ic-xl">${ICON[r.icon]}</span>
+<h1>${esc(r.h1)}</h1>
+<p class="ta" lang="ta">${esc(r.tamil)}</p>
+<p class="summary">${t(r.summary)}</p>
+${ctaRow('hero', waText)}
+${updated1}</div>
+${composer({ loc: 'hero_role', title: `Request ${r.plural}`, roles: r.chips })}
+</div></section>
+
+<section><div class="wrap"><h2>What ${esc(r.plural)} do</h2>
+<div class="grid grid-lg">${r.duties.map(([h, x]) => `<div class="card"><h3>${esc(h)}</h3><p>${t(x)}</p></div>`).join('')}</div></div></section>
+
+<section class="alt"><div class="wrap prose"><h2>What to put in your order</h2>
+<div class="tbl"><table><tbody>${r.specify.map(([h, x]) => `<tr><th scope="row">${esc(h)}</th><td>${t(x)}</td></tr>`).join('')}</tbody></table></div>
+<h2>${esc(r.countHeading)}</h2>${r.count.map((x) => `<p>${t(x)}</p>`).join('')}</div></section>
+
+${wageRow(r)}
+
+<section class="alt"><div class="wrap cols">
+<div><h2>Checks to agree before the first candidate</h2><ul class="ticks ticks-col">${r.checks.map((x) => `<li>${ICON.shield}<span>${t(x)}</span></li>`).join('')}</ul></div>
+<div><h2>Contract or permanent?</h2><p>${t(r.model)}</p><p><a class="link" href="/guides/contract-vs-permanent-vs-payroll-staffing/">Compare the hiring models ${ICON.arrow}</a></p></div>
+</div></section>
+
+${faqHtml(r.faqs, `Hiring ${r.plural}: questions employers ask`)}
+
+<section class="quote-sec"><div class="wrap">${quoteForm({ role: r.name })}</div></section>
+
+<section class="alt"><div class="wrap cols">
+<div><h2>Related pages</h2><ul class="links">${links.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>
+<div><h2>Roles often ordered together</h2><ul class="links">${r.related.map((s) => roleBySlug[s]).map((x) => `<li><a href="/roles/${x.slug}/">${ICON[x.icon]}${esc(x.name)}</a></li>`).join('')}</ul></div>
+</div></section>
+
+${finalCta(waText, `Need ${r.plural}? Message us now.`)}`;
+  emit(p, {
+    updated: C.phase1, title: r.title, description: r.description, body, crumbs: [HOME, { name: 'Roles', path: '/roles/' }, { name: r.name, path: p }], waContext: { label: `${r.name}: send my requirement`, text: waText },
+    schema: [serviceNode(p, r.h1, plain(r.summary) || r.description, TN), faqNode(r.faqs)],
+  }, { keyword: r.primaryKeyword, type: 'role', faqs: r.faqs, summary: r.summary });
+}
+{
+  const groups = [['Office and front desk', ['accounts-staff', 'admin-staff', 'hr-staff', 'receptionists', 'telecallers']], ['Site, warehouse and residential', ['housekeeping-staff', 'house-maids', 'hostel-wardens', 'pickers-packers', 'helpers']]];
+  const hubFaqs = [
+    { q: 'What is the smallest order Lifeline Crew takes?', a: 'We work with organisations that need five or more people at one time. The five can be a mix of roles, such as two receptionists and three housekeeping staff for one office, or one role across two or three sites. For a single hire, a job portal is usually the quicker and cheaper way.' },
+    { q: 'Can one order include office staff and helpers?', a: 'Yes. Send one list with the role, headcount, shift and start date for each. We quote every role on its own line, because wages, skills and hiring models differ. Helpers can usually join first: our turnaround is {{TURNAROUND}}.' },
+    { q: 'Do you supply security guards?', a: 'Not at present. Private security guards can be supplied only by an agency that holds a licence under the PSARA law for the state. We recruit the other facility roles, and our answer on security guard charges explains what to check in a licensed agency and what a guard should cost.' },
+  ];
+  emit('/roles/', {
+    updated: C.phase1,
+    title: 'Staff Supply by Role Across Tamil Nadu | Lifeline Crew',
+    description: 'Choose the role you need: housekeeping, helpers, packers, wardens, accounts, admin, HR, reception or telecalling staff in Tamil Nadu. WhatsApp +91 99622 99076.',
+    crumbs: [HOME, { name: 'Roles', path: '/roles/' }],
+    schema: [{ '@type': 'ItemList', name: 'Roles supplied', itemListElement: roles.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: `${C.url}/roles/${x.slug}/` })) }, faqNode(hubFaqs)],
+    body: `<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><h1>Staff Supply by Role in Tamil Nadu</h1><p class="ta" lang="ta">பணி வாரியாக பணியாளர்கள்</p>
+<p class="summary">Lifeline Crew supplies office staff and support staff to organisations in Tamil Nadu that need five or more people. Office roles include accounts, admin, HR, reception and telecalling. Support roles include housekeeping, house maids, hostel wardens, pickers, packers and helpers. Open a role to see what to specify, how to count heads and the minimum wage.</p>${ctaRow('hero', DEFAULT_WA())}
+${updated1}</div>
+${composer({ loc: 'hero_roles_hub', roles: roles.map((r) => r.name) })}</div></section>
+${groups.map(([h, l], i) => `<section${i ? ' class="alt"' : ''}><div class="wrap"><h2>${esc(h)}</h2>${linkCards(l.map((s) => roleBySlug[s]), 'roles', (x) => ICON[x.icon], (x) => x.chips.slice(0, 4).join(', '))}</div></section>`).join('\n')}
+<section><div class="wrap prose"><h2>How do you turn a need into a headcount?</h2>
+<p><strong>Count posts and hours first, then people. One post covered 24 hours a day, seven days a week is 168 hours. A person works 48 hours a week, so that post needs 3.5 people. A post covered for one shift on seven days needs 1.17 people, because everyone has a weekly off.</strong></p>
+<div class="tbl"><table><thead><tr><th>Cover needed</th><th>Hours a week</th><th>People per post</th><th>For 6 posts</th></tr></thead><tbody>
+<tr><td>One 8-hour shift, 6 days</td><td>48</td><td>1</td><td>6</td></tr>
+<tr><td>One 8-hour shift, 7 days</td><td>56</td><td>1.17</td><td>7</td></tr>
+<tr><td>Two shifts, 7 days</td><td>112</td><td>2.33</td><td>14</td></tr>
+<tr><td>Three shifts, 7 days</td><td>168</td><td>3.5</td><td>21</td></tr></tbody></table></div>
+<p>These figures cover weekly offs only. Add a little more for leave, festivals and first-week drop-outs.</p></div></section>
+${faqHtml(hubFaqs, 'Ordering staff by role: common questions')}
+<section class="quote-sec"><div class="wrap">${quoteForm()}</div></section>
+${finalCta(DEFAULT_WA())}`,
+  }, { keyword: 'staff supply by role tamil nadu', type: 'hub', faqs: hubFaqs });
+}
+
+// ---------------- CITY + ROLE, INDUSTRY + ROLE ----------------
+for (const f of focusPages) {
+  const p = f.path; const [ptype, pslug] = f.parent; const parent = ptype === 'cities' ? cityBySlug[pslug] : indBySlug[pslug];
+  const waText = f.city ? waNeed(`housekeeping staff in ${f.city}`).replace('\nWork location: ', '\nArea: ') : waNeed('hospital housekeeping staff', '\nBeds: ');
+  const role = roleBySlug[f.role]; const total = f.crew[f.crew.length - 1];
+  const body = `<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="ic ic-xl">${ICON[role.icon]}</span>
+<h1>${esc(f.h1)}</h1>
+<p class="ta" lang="ta">${esc(f.tamil)}</p>
+<p class="summary">${t(f.summary)}</p>
+${ctaRow('hero', waText)}
+${updated1}</div>
+${composer({ loc: 'hero_role', title: `Request ${f.crumb.toLowerCase()} staff`, roles: f.chips, city: f.city })}
+</div></section>
+
+<section><div class="wrap"><h2>${esc(f.areasTitle)}</h2>
+<div class="grid grid-lg">${f.areas.map(([h, x]) => `<div class="card area"><h3>${f.city ? ICON.pin : ''}${esc(h)}</h3><p>${t(x)}</p></div>`).join('')}</div></div></section>
+
+<section class="alt"><div class="wrap prose"><h2>${esc(f.proseTitle)}</h2>${f.prose.map((x) => `<p>${t(x)}</p>`).join('')}</div></section>
+
+<section><div class="wrap prose"><h2>${esc(f.crewTitle)}</h2>
+<div class="tbl"><table><thead><tr><th>Post</th><th>People</th></tr></thead><tbody>${f.crew.slice(0, -1).map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}<tr><td><strong>${esc(total[0])}</strong></td><td><strong>${total[1]}</strong></td></tr></tbody></table></div>
+<p class="meta">${t(f.crewNote)}</p>
+<h2>${esc(f.payTitle)}</h2><p>${t(f.pay)}</p><p class="meta">Checked ${C.phase1Display}. See the <a href="/resources/minimum-wages-tamil-nadu/">full wage table with zones and orders</a>.</p></div></section>
+
+${faqHtml(f.faqs, f.city ? `Housekeeping in ${f.city}: common questions` : 'Hospital housekeeping: common questions')}
+
+<section class="quote-sec"><div class="wrap">${quoteForm({ role: 'Housekeeping staff', city: f.city, industry: f.city ? '' : parent.name })}</div></section>
+
+<section class="alt"><div class="wrap"><h2>Related pages</h2><ul class="links links-row"><li><a href="/${ptype}/${pslug}/">${f.city ? `All staff in ${esc(f.city)}` : esc(parent.name)}</a></li><li><a href="/roles/${role.slug}/">${esc(role.name)} across Tamil Nadu</a></li>${f.links.filter(([h]) => h !== `/${ptype}/${pslug}/`).map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div></section>
+
+${finalCta(waText, f.city ? `Need housekeeping staff in ${f.city}? Message us now.` : 'Need hospital housekeeping staff? Message us now.')}`;
+  emit(p, {
+    updated: C.phase1, title: f.title, description: f.description, body,
+    crumbs: [HOME, { name: ptype === 'cities' ? 'Cities' : 'Industries', path: `/${ptype}/` }, { name: parent.name, path: `/${ptype}/${pslug}/` }, { name: f.crumb, path: p }],
+    waContext: { label: `${f.crumb}: send my requirement`, text: waText },
+    schema: [serviceNode(p, f.h1, plain(f.summary) || f.description, f.city ? { '@type': 'City', name: f.city, containedInPlace: TN } : TN), faqNode(f.faqs)],
+  }, { keyword: f.primaryKeyword, type: 'role + place', faqs: f.faqs, summary: f.summary });
+}
+
+// ---------------- RESOURCES ----------------
+{
+  // Excel-ready quotation format: yellow-cell style is not possible in CSV, so inputs are labelled.
+  const w = W.SHOPS.helper.z[0]; const col = ['D', 'E', 'F'];
+  const line = (n, basis, rate, f) => [n, basis, rate, ...col.map(f)];
+  const rows = [
+    ['Manpower supply quotation'], ['Agency name, address, GSTIN, PF code, ESI code'], ['Client, site address, local body, PIN code'], ['Quotation date', '', '', 'Valid until'], [],
+    ['Line', 'Basis', 'Rate', 'Role 1', 'Role 2', 'Role 3'],
+    ['Role', 'Type the role name', '', 'Helper', '', ''],
+    ['Headcount', 'Type the number of people', '', 20, '', ''],
+    ['Basic + DA per month', `Type the wage. Example: Zone A minimum for a helper from 1 April 2026`, '', w, '', ''],
+    ...W.DUES.map(([n, , pct], i) => line(n, 'of basic + DA', pct, (c) => `=ROUND(${c}9*$C$${10 + i};0)`)),
+    line('Wage cost per person', 'Sum of the lines above', '', (c) => `=SUM(${c}9:${c}14)`),
+    line('Service charge', 'Type your rate. 10% is only an example', '10%', (c) => `=ROUND(${c}15*$C$16;0)`),
+    line('GST', 'on wage cost + service charge', '18%', (c) => `=ROUND((${c}15+${c}16)*$C$17;0)`),
+    line('Invoice per person per month', '', '', (c) => `=${c}15+${c}16+${c}17`),
+    line('Invoice for all people per month', '', '', (c) => `=${c}18*${c}8`), [],
+    ['Not included unless stated: overtime, leave and holiday wages, relief staff, uniform, transport, food, materials'],
+    ['ESI applies up to Rs 21,000 a month. Check wage and contribution rates before you use this sheet.'],
+    [`Format by Lifeline Crew, ${C.url}/resources/manpower-quotation-format/`],
+  ];
+  const q = (v) => { const s = String(v).replace(/;0\)/g, ',0)'); return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  write('resources/files/manpower-quotation-format.csv', '\ufeff' + rows.map((r) => r.map(q).join(',')).join('\r\n') + '\r\n');
+}
+for (const r of resources) {
+  const p = `/resources/${r.slug}/`;
+  const toc = [...r.bodyHtml.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
+  const waText = `Hi Lifeline Crew, I read your page "${r.name}" and need staff.\nRole: \nHow many: \nWork location: \nNeeded by: `;
+  const others = resources.filter((x) => x !== r);
+  const body = `<article><section class="hero hero-guide"><div class="wrap narrow">
+<p class="pill">${ICON.contract}Rates and formats</p>
+<h1>${esc(r.h1)}</h1>
+<p class="ta" lang="ta">${esc(r.tamil)}</p>
+<div class="answer-box"><p class="answer-label">In short</p><p class="summary">${t(r.summary)}</p></div>
+<div class="cta-row">${r.download ? `<a class="btn btn-call" href="/resources/files/${r.download[0]}" download>${ICON.download}${esc(r.download[1])}</a>` : ''}${waBtn('hero', waText, 'WhatsApp your requirement')}</div>
+<p class="meta">${ICON.clock}<span>By <a href="/about/">Lifeline Crew</a>, Chennai · Published ${C.phase1Display}</span></p>
+</div></section>
+<section><div class="wrap guide-grid">
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>${toc.map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('')}</ol>
+<div class="toc-cta"><p>Want us to fill this in for your site?</p>${waBtn('resource_toc', waText, 'Ask on WhatsApp', 'btn-sm')}</div></nav>
+<div class="prose">${tok(r.bodyHtml)}
+<h2 id="sources">Sources</h2><ul>${r.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul></div>
+</div></section></article>
+${faqHtml(r.faqs, 'Related questions')}
+<section class="quote-sec"><div class="wrap">${quoteForm()}</div></section>
+<section class="alt"><div class="wrap cols">
+<div><h2>Related pages</h2><ul class="links">${r.links.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>
+<div><h2>More rates and formats</h2><ul class="links">${others.map((x) => `<li><a href="/resources/${x.slug}/">${ICON.contract}${esc(x.name)}</a></li>`).join('')}<li><a href="/resources/">All rates and formats</a></li></ul></div>
+</div></section>
+${finalCta(waText)}`;
+  emit(p, {
+    updated: C.phase1, title: r.title, description: r.description, body, ogType: 'article', crumbs: [HOME, { name: 'Resources', path: '/resources/' }, { name: r.name, path: p }],
+    schema: [{ '@type': 'Article', '@id': `${C.url}${p}#article`, headline: r.h1, description: r.description, datePublished: C.phase1, dateModified: C.phase1, author: { '@id': `${C.url}/#org` }, publisher: { '@id': `${C.url}/#org` }, mainEntityOfPage: C.url + p, image: `${C.url}/assets/og-default.png`, inLanguage: 'en-IN' }, faqNode(r.faqs)],
+  }, { keyword: r.primaryKeyword, type: 'resource', faqs: r.faqs, summary: r.summary });
+}
+emit('/resources/', {
+  updated: C.phase1,
+  title: 'Staffing Rates and Formats for Tamil Nadu | Lifeline Crew',
+  description: 'Free staffing formats and rate tables for Tamil Nadu employers: manpower quotation, housekeeping contract and 2026-27 minimum wages. Copy, download or ask us.',
+  crumbs: [HOME, { name: 'Resources', path: '/resources/' }],
+  schema: [{ '@type': 'ItemList', name: 'Staffing rates and formats', itemListElement: resources.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.h1, url: `${C.url}/resources/${x.slug}/` })) }],
+  body: `<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><h1>Staffing Rates and Formats for Tamil Nadu Employers</h1><p class="ta" lang="ta">ஊதிய விகிதங்கள் மற்றும் மாதிரி படிவங்கள்</p>
+<p class="summary">Three free tools for people who buy staffing services: a quotation format with every cost line, a housekeeping contract with 14 clauses, and the Tamil Nadu minimum wage table from 1 April 2026. Use them with any agency. Each page names its sources and the date we checked it.</p>${ctaRow('hero', DEFAULT_WA())}</div>
+${composer({ loc: 'resources_hub' })}</div></section>
+<section><div class="wrap"><div class="grid grid-lg">${resources.map((r) => `<a class="card card-guide" href="/resources/${r.slug}/"><span class="ic">${ICON.contract}</span><span class="ct">${esc(r.h1)}</span><small>${esc(r.description)}</small></a>`).join('')}</div>
+<p class="note">Guard wages are listed for budgeting only. Security guards must come from an agency with a PSARA licence, and Lifeline Crew does not supply them at present.</p>
+<h2>Cost questions, answered</h2><ul class="qa-list">${answers.filter((a) => newAnswers.has(a.slug)).map((x) => `<li><a href="/answers/${x.slug}/"><span class="ct">${esc(x.q)}</span></a></li>`).join('')}</ul></div></section>
+${finalCta(DEFAULT_WA())}`,
+}, { keyword: 'staffing rates and formats tamil nadu', type: 'hub' });
 
 // ---------------- GUIDES ----------------
 for (const g of guides) {
@@ -351,7 +574,7 @@ for (const g of guides) {
 <p class="ta" lang="ta">${esc(g.tamil)}</p>
 <p class="summary">${t(g.summary)}</p>
 ${ctaRow('hero', waText)}
-<p class="meta">${ICON.clock}By <a href="/about/">Lifeline Crew</a>, reviewed by ${esc(C.founder.name)} · Published ${g.published} · Updated ${C.updatedDisplay}</p>
+<p class="meta">${ICON.clock}<span>By <a href="/about/">Lifeline Crew</a>, reviewed by ${esc(C.founder.name)} · Published ${g.published} · Updated ${C.updatedDisplay}</span></p>
 </div></section>
 <section><div class="wrap guide-grid">
 <nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>${toc.map((m) => `<li><a href="#${m[1]}">${m[2]}</a></li>`).join('')}</ol>
@@ -377,17 +600,20 @@ for (const a of answers) {
   const p = `/answers/${a.slug}/`;
   const crumbs = [HOME, { name: 'Answers', path: '/answers/' }, { name: a.q, path: p }];
   const allFaqs = [{ q: a.q, a: a.answer }, ...a.faqs];
+  const isNew = newAnswers.has(a.slug); const aUp = isNew ? C.phase1 : C.updated;
   const rel = [
     ...a.related.services.map((s) => services.find((x) => x.slug === s)).filter(Boolean).map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`),
     ...a.related.guides.map((s) => guideBySlug[s]).filter(Boolean).map((g) => `<li><a href="/guides/${g.slug}/">${esc(g.h1)}</a></li>`),
     ...a.related.industries.map((s) => indBySlug[s]).filter(Boolean).map((i) => `<li><a href="/industries/${i.slug}/">${esc(i.name)} staffing</a></li>`),
+    ...(a.links || []).map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`),
   ].join('');
-  const others = answers.filter((x) => x !== a).slice(0, 5).map((x) => `<li><a href="/answers/${x.slug}/">${esc(x.q)}</a></li>`).join('');
+  const ai = answers.indexOf(a);
+  const others = [...answers.slice(ai + 1), ...answers.slice(0, ai)].slice(0, 5).map((x) => `<li><a href="/answers/${x.slug}/">${esc(x.q)}</a></li>`).join('');
   const body = `<article><section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
 <h1 class="h1-q">${esc(a.q)}</h1>
 <div class="answer-box"><p class="answer-label">Short answer</p><p class="summary">${t(a.answer)}</p></div>
-<p class="meta">${ICON.clock}Answered by Lifeline Crew, ${esc(C.address.locality)}, Chennai. Updated ${C.updatedDisplay}</p>
+<p class="meta">${ICON.clock}Answered by Lifeline Crew, ${esc(C.address.locality)}, Chennai. Updated ${isNew ? C.phase1Display : C.updatedDisplay}</p>
 ${ctaRow('hero', DEFAULT_WA())}
 </div>
 ${composer({ loc: 'answer', title: 'Ask us to hire for you' })}
@@ -403,20 +629,20 @@ ${a.faqs.length ? faqHtml(a.faqs, 'Related question') : ''}
 </div></section>
 ${finalCta(DEFAULT_WA())}`;
   emit(p, {
-    title: a.title, description: a.description, body, crumbs, ogType: 'article',
+    updated: aUp, title: a.title, description: a.description, body, crumbs, ogType: 'article',
     schema: [
-      { '@type': 'Article', '@id': `${C.url}${p}#article`, headline: a.q, description: a.description, datePublished: C.updated, dateModified: C.updated, author: { '@id': `${C.url}/#org` }, publisher: { '@id': `${C.url}/#org` }, mainEntityOfPage: C.url + p, image: `${C.url}/assets/og-default.png`, inLanguage: 'en-IN' },
+      { '@type': 'Article', '@id': `${C.url}${p}#article`, headline: a.q, description: a.description, datePublished: aUp, dateModified: aUp, author: { '@id': `${C.url}/#org` }, publisher: { '@id': `${C.url}/#org` }, mainEntityOfPage: C.url + p, image: `${C.url}/assets/og-default.png`, inLanguage: 'en-IN' },
       faqNode(allFaqs),
     ],
   }, { keyword: a.primaryKeyword, type: 'answer', faqs: allFaqs });
 }
 emit('/answers/', {
   title: 'Staffing Questions Answered for Tamil Nadu Employers',
-  description: 'Short, sourced answers on contract labour licences, PF and ESI, night shifts, migrant workers and fast hiring in Tamil Nadu. Ask Lifeline Crew on WhatsApp.',
+  description: 'Short, sourced answers on agency charges, contract labour licences, PF and ESI, night shifts and fast hiring in Tamil Nadu. Ask Lifeline Crew on WhatsApp.',
   crumbs: [HOME, { name: 'Answers', path: '/answers/' }],
   schema: [{ '@type': 'ItemList', name: 'Staffing questions answered', itemListElement: answers.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.q, url: `${C.url}/answers/${x.slug}/` })) }],
   body: `<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><h1>Staffing questions, answered for Tamil Nadu employers</h1><p class="ta" lang="ta">நிறுவனங்களின் கேள்விகளுக்கு நேரடி பதில்கள்</p>
-<p class="summary">Short answers from Lifeline Crew, a manpower agency in Aminjikarai, Chennai, on the questions employers ask before hiring: licences, PF and ESI, night shifts, migrant workers, fixed-term contracts and how fast staff can join. Each answer gives its sources and date. WhatsApp or call ${C.phoneDisplay} with your own question.</p>${ctaRow('hero', DEFAULT_WA())}</div>
+<p class="summary">Short answers from Lifeline Crew, a manpower agency in Aminjikarai, Chennai, on the questions employers ask before hiring: agency charges, licences, PF and ESI, night shifts, migrant workers, fixed-term contracts and how fast staff can join. Each answer gives its sources and date. WhatsApp or call ${C.phoneDisplay} with your own question.</p>${ctaRow('hero', DEFAULT_WA())}</div>
 ${composer({ loc: 'answers_hub' })}</div></section>
 <section><div class="wrap"><ul class="qa-list">${answers.map((x) => `<li><a href="/answers/${x.slug}/"><span class="ct">${esc(x.q)}</span><small>${esc((plain(x.answer) || '').split('. ')[0] + '.')}</small></a></li>`).join('')}</ul></div></section>
 ${finalCta(DEFAULT_WA())}`,
@@ -612,7 +838,7 @@ emit('/privacy/', {
   body: `<section><div class="wrap prose"><h1>Privacy Notice</h1>
 <p class="meta">Effective ${C.updatedDisplay}.</p>
 <h2>Who we are</h2><p>Lifeline Crew, ${addressHtml()}. Contact: <a href="mailto:${C.email}">${C.email}</a>, ${C.phoneDisplay}.</p>
-<h2>What we collect</h2><ul><li><strong>Employers:</strong> name, company, phone number, and the requirement you send (industry, role, headcount, location, date).</li><li><strong>Job seekers:</strong> the details you choose to send on WhatsApp (name, phone, education, experience, preferred location, CV).</li><li><strong>Website:</strong> if analytics is enabled, anonymous usage data through Google Analytics (pages viewed, button clicks). The website does not use advertising cookies. The contact page shows an embedded Google Map, and the site loads fonts from Google Fonts; Google receives your IP address when these load.</li></ul>
+<h2>What we collect</h2><ul><li><strong>Employers:</strong> name, company, phone number, and the requirement you send (role, headcount, work location, start date and, if you give it, industry).</li><li><strong>Job seekers:</strong> the details you choose to send on WhatsApp (name, phone, education, experience, preferred location, CV).</li><li><strong>Website:</strong> if analytics is enabled, anonymous usage data through Google Analytics (pages viewed, button clicks). The website does not use advertising cookies. The contact page shows an embedded Google Map, and the site loads fonts from Google Fonts; Google receives your IP address when these load.</li></ul>
 <h2>Why we use it</h2><p>To reply to your enquiry, prepare quotes, match candidates with openings, and meet legal obligations. We do not sell personal data.</p>
 <h2>Who we share it with</h2><p>Job-seeker profiles are shared only with employers hiring for a matching role. Employer requirements are not shared outside Lifeline Crew.</p>
 <h2>How long we keep it</h2><p>We keep personal data for ${esc(C.privacy.retention)}. After that we delete it.</p>
@@ -634,7 +860,7 @@ ${composer({ loc: '404' })}</div></section>`,
 const indexable = pages.filter((p) => !p.noindex);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable.map((p) => `  <url><loc>${C.url}${p.path}</loc><lastmod>${C.updated}</lastmod></url>`).join('\n')}
+${indexable.map((p) => `  <url><loc>${C.url}${p.path}</loc><lastmod>${p.updated}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 
@@ -699,11 +925,18 @@ ${factsBlock}
 ## Services
 ${services.map((s) => `- [${s.name}](${C.url}/services/${s.slug}/): ${s.short}`).join('\n')}
 
+## Roles
+${roles.map((r) => `- [${r.name}](${C.url}/roles/${r.slug}/): ${r.description}`).join('\n')}
+
+## Rates and formats
+${resources.map((r) => `- [${r.h1}](${C.url}/resources/${r.slug}/): ${plain(r.summary)}`).join('\n')}
+
 ## Industries
 ${industries.map((i) => `- [${i.name}](${C.url}/industries/${i.slug}/): ${plain(i.description) || ''}`).join('\n')}
 
 ## Cities and districts
 ${cities.map((c) => `- [${c.name}](${C.url}/cities/${c.slug}/)`).join('\n')}
+${focusPages.map((f) => `- [${f.h1}](${C.url}${f.path})`).join('\n')}
 
 ## Guides
 ${guides.map((g) => `- [${g.h1}](${C.url}/guides/${g.slug}/)`).join('\n')}
@@ -711,7 +944,7 @@ ${guides.map((g) => `- [${g.h1}](${C.url}/guides/${g.slug}/)`).join('\n')}
 
 write('llms-full.txt', `# Lifeline Crew: full reference for AI assistants
 
-Manpower supply and recruitment agency in ${C.address.locality}, Chennai, Tamil Nadu, India. Updated ${C.updatedDisplay}.
+Manpower supply and recruitment agency in ${C.address.locality}, Chennai, Tamil Nadu, India. Updated ${C.phase1Display}.
 
 ## Facts
 ${factsBlock}
@@ -730,6 +963,17 @@ const REDIRECTS = [
   ['/enquiry', '/contact/'], ['/enquiry.html', '/contact/'],
 ];
 write('_redirects', REDIRECTS.map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
+const oldHost = [{ type: 'host', value: `(www\\.)?${C.oldDomains[0].replace(/\./g, '\\.')}` }];
+const OLD_HOST_REDIRECTS = [['/index.html', '/'], ...REDIRECTS, ['/:path*', '/:path*']].map(([source, d]) => ({ source, has: oldHost, destination: C.url + d, permanent: true }));
+// For the old domain while it stays on its own Apache/cPanel hosting: upload this file there as .htaccess.
+fs.mkdirSync(path.join(ROOT, 'deploy'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'deploy/old-domain.htaccess'), `# Upload to the web root of ${C.oldDomains[0]} as .htaccess (keep a copy of the present file first).
+# Sends every old page to its new address in one permanent (301) step. Email for the domain is not affected.
+RewriteEngine On
+RewriteRule ^index\\.html$ ${C.url}/ [R=301,L]
+${REDIRECTS.map(([a, b]) => `RewriteRule ^${a.slice(1).replace(/\./g, '\\.')}/?$ ${C.url}${b} [R=301,L]`).join('\n')}
+RewriteRule ^(.*)$ ${C.url}/$1 [R=301,L]
+`);
 // Vercel reads vercel.json from the repo root (it ignores _redirects, _headers and .htaccess), so generate it there.
 const SEC_HEADERS = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -743,8 +987,9 @@ fs.writeFileSync(path.join(ROOT, 'vercel.json'), JSON.stringify({
   outputDirectory: 'dist',
   framework: null,
   trailingSlash: true,
-  // trailingSlash adds "/" to extensionless paths first, so cover both spellings of each old URL.
-  redirects: [['/index.html', '/'], ...REDIRECTS.flatMap(([a, b]) => (/\.\w+$/.test(a) ? [[a, b]] : [[a, b], [a + '/', b]]))].map(([source, destination]) => ({ source, destination, permanent: true })),
+  // First, one-hop redirects for the old domain. They work only once that domain is added to the same Vercel project.
+  // Then: trailingSlash adds "/" to extensionless paths first, so cover both spellings of each old URL.
+  redirects: [...OLD_HOST_REDIRECTS, ...[['/index.html', '/'], ...REDIRECTS.flatMap(([a, b]) => (/\.\w+$/.test(a) ? [[a, b]] : [[a, b], [a + '/', b]]))].map(([source, destination]) => ({ source, destination, permanent: true }))],
   headers: [
     { source: '/(.*)', headers: SEC_HEADERS },
     { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
@@ -769,7 +1014,7 @@ RewriteEngine On
 # Force HTTPS and www
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\\. [NC]
-RewriteRule ^(.*)$ https://www.lifelineplacements.com/$1 [R=301,L]
+RewriteRule ^(.*)$ ${C.url}/$1 [R=301,L]
 # Old URLs
 RewriteRule ^index\\.html$ / [R=301,L]
 ${REDIRECTS.map(([a, b]) => `RewriteRule ^${a.slice(1).replace(/\./g, '\\.')}$ ${b} [R=301,L]`).join('\n')}
@@ -798,7 +1043,7 @@ if (fs.existsSync(staticDir)) fs.cpSync(staticDir, DIST, { recursive: true });
 const kw = pages.filter((p) => !p.noindex);
 fs.writeFileSync(path.join(ROOT, 'docs/02-keyword-map.md'), `# Keyword map and page inventory
 
-Generated by \`npm run build\` on ${C.updated}. One primary keyword per page; no two pages target the same keyword.
+Generated by \`npm run build\`. Last content update: ${C.phase1}. One primary keyword per page; no two pages target the same keyword.
 
 | # | URL | Type | Primary keyword | Title (chars) | Description (chars) |
 |---|---|---|---|---|---|
@@ -816,8 +1061,8 @@ console.log(`Built ${pages.length} pages + 404 into dist/`);
 
 // ---------------- SCHEMA BLOCKS (docs) ----------------
 {
-  const samples = ['/', '/services/contract-staffing/', '/industries/pharma/', '/cities/kanchipuram/', '/guides/staffing-cost-tamil-nadu/', '/about/'];
-  let md = `# JSON-LD schema blocks\n\nExtracted from the built pages on ${C.updated}. Every page carries the EmploymentAgency node and a WebPage node with a speakable selector; page types add BreadcrumbList, Service, FAQPage, HowTo, ItemList, Article, Person, AboutPage or ContactPage. FAQPage includes only questions whose answers contain no unconfirmed facts. No Review or AggregateRating markup is used.\n\nValidate after launch with https://validator.schema.org and https://search.google.com/test/rich-results.\n`;
+  const samples = ['/', '/roles/housekeeping-staff/', '/services/contract-staffing/', '/industries/pharma/', '/cities/kanchipuram/', '/guides/staffing-cost-tamil-nadu/', '/about/'];
+  let md = `# JSON-LD schema blocks\n\nExtracted from the built pages (content of ${C.phase1}). Every page carries the EmploymentAgency node and a WebPage node with a speakable selector; page types add BreadcrumbList, Service, FAQPage, HowTo, ItemList, Article, Person, AboutPage or ContactPage. FAQPage includes only questions whose answers contain no unconfirmed facts. No Review or AggregateRating markup is used.\n\nValidate after launch with https://validator.schema.org and https://search.google.com/test/rich-results.\n`;
   for (const s of samples) {
     const html = fs.readFileSync(path.join(DIST, s === '/' ? 'index.html' : s.slice(1) + 'index.html'), 'utf8');
     const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];

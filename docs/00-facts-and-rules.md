@@ -57,3 +57,11 @@ The build turns each token into a visible yellow "[to confirm]" chip until the o
 - Outside Chennai, the local packs show agencies with a local office (Hosur, Tiruppur, Madurai, Coimbatore). Lifeline cannot win those packs without a real branch. City pages compete for the organic results below the pack.
 - ChatGPT (logged out, web search) named "Life Line Placements, Aminjikarai, +91 99622 99076" as a secondary option for Chennai housekeeping and factory staff. Its top picks were agencies whose websites state explicit capacity ("10 to 500 workers"), mobilisation time ("24 to 72 hours"), PF/ESI/payroll compliance and named industrial areas (Sriperumbudur SIPCOT, Oragadam). **The new pages must state those things plainly, once the owner confirms the numbers.**
 - Google's AI Overview for "pharma manpower consultancy tamil nadu" already lists Life Line Placements (Aminjikarai).
+
+## Working practices confirmed 30 December 2026
+1. Orders start at 5 people. No single home maids and no one-time cleaning.
+2. Outside Chennai, candidates are recruited by phone and video. The client makes the final selection at its own site on one agreed day.
+3. Telecallers give a recorded voice sample. Accounts candidates can take a Tally or Excel test.
+4. Workers from other states can be included if the client gives a room and food.
+5. Clients in Chennai can ask for a site visit before a quote.
+6. Contract recruiters and hostel wardens (men and women) can be supplied.

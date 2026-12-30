@@ -27,7 +27,7 @@ module.exports = [
       'Skilled and supervisory positions where the hire needs your own benefits and growth path',
       'Employers who already run payroll, PF and ESI in-house and only need good candidates',
     ],
-    cost: 'Permanent placement is a one-time fee charged after the candidate joins. As market context only, Indian agencies commonly quote 8.33% to 16.67% of the hire\'s annual CTC, plus 18% GST. Lifeline Crew\' fee is {{FEE}}. There is no monthly charge, because the person is on your payroll from day one.',
+    cost: 'Permanent placement is a one-time fee charged after the candidate joins. As market context only, Indian agencies commonly quote 8.33% to 16.67% of the hire\'s annual CTC, plus 18% GST. Lifeline Crew\'s fee is {{FEE}}. There is no monthly charge, because the person is on your payroll from day one.',
     faqs: [
       { q: 'What is permanent placement?', a: 'Permanent placement is a recruitment service where the agency finds and screens candidates and the employer hires the selected person directly onto its own payroll. The agency is paid a one-time fee after joining. Lifeline Crew runs permanent placement for employers across Tamil Nadu from its office in Aminjikarai, Chennai.' },
       { q: 'How long does permanent placement take?', a: 'For common roles, Lifeline Crew shares screened profiles within {{TURNAROUND}}. The calendar time to joining also depends on your interview speed and the candidate\'s notice period, which can be 30 to 90 days for experienced staff. Immediate joiners are available for many entry-level roles in Chennai.' },
@@ -62,7 +62,7 @@ module.exports = [
       'Helper, loader, packer, housekeeping and front-desk roles with steady turnover',
       'Employers who want to keep permanent headcount flat while adding people on the floor',
     ],
-    cost: 'Contract staffing is billed monthly: the worker\'s gross wages, the employer\'s PF and ESI share, our service charge and 18% GST on the invoice. As market context only, agency service charges are commonly quoted from 5% to 15% or more on top of wages. Lifeline Crew\' service charge is {{FEE}}. ESI applies to wages up to Rs 21,000 a month (ESIC, as of Nov 2026).',
+    cost: 'Contract staffing is billed monthly: the worker\'s gross wages, the employer\'s PF and ESI share, our service charge and 18% GST on the invoice. As market context only, agency service charges are commonly quoted from 5% to 15% or more on top of wages. Lifeline Crew\'s service charge is {{FEE}}. ESI applies to wages up to Rs 21,000 a month (ESIC, as of Nov 2026).',
     faqs: [
       { q: 'What is contract staffing?', a: 'Contract staffing is a manpower supply model where the agency employs the workers and deploys them at the client\'s site. The agency pays wages, PF and ESI and bills the client monthly, while the client directs the daily work. Lifeline Crew supplies contract staff to employers across Tamil Nadu.' },
       { q: 'Who pays PF and ESI for contract workers?', a: 'In contract staffing, Lifeline Crew pays the PF and ESI contributions for workers on its payroll and shows them on the monthly invoice. As principal employer you should still ask for the challans every month, because the law can hold you responsible if the contractor does not pay.' },
@@ -97,7 +97,7 @@ module.exports = [
       'BPO training batches that must start complete on day one',
       'E-commerce and retail peaks before Diwali, Pongal and sale events',
     ],
-    cost: 'Bulk hiring is priced per hire for permanent roles or as a monthly service charge for contract roles, and per-head rates usually fall as volume rises. Lifeline Crew\' charge for bulk drives is {{FEE}}. Transport, hostel and food support decide how fast a drive fills more than the fee does, so settle them first.',
+    cost: 'Bulk hiring is priced per hire for permanent roles or as a monthly service charge for contract roles, and per-head rates usually fall as volume rises. Lifeline Crew\'s charge for bulk drives is {{FEE}}. Transport, hostel and food support decide how fast a drive fills more than the fee does, so settle them first.',
     faqs: [
       { q: 'What is bulk hiring?', a: 'Bulk hiring, also called mass recruitment, is the process of filling many similar positions at once for a single start date, such as 50 operators for a new line or 30 agents for a BPO batch. An agency runs sourcing, screening and joining in planned batches so the employer can start on time.' },
       { q: 'How far ahead should I plan a bulk hiring drive?', a: 'Plan at least two to four weeks ahead for helpers and packers and six to eight weeks for skilled operators or trained agents. Fix the wage, shift timings, transport and hostel before sourcing starts. Lifeline Crew can then give you a batch plan with dates in writing.' },
@@ -131,7 +131,7 @@ module.exports = [
       'Interns, trainees, and fixed-term staff you do not want on permanent headcount',
       'Small teams where setting up PF and ESI administration in-house is not worth it',
     ],
-    cost: 'Payroll outsourcing is billed monthly as wages plus statutory costs plus a service charge, with 18% GST. Because we do not recruit the people, the charge is lower than full contract staffing. Lifeline Crew\' payroll charge is {{FEE}}.',
+    cost: 'Payroll outsourcing is billed monthly as wages plus statutory costs plus a service charge, with 18% GST. Because we do not recruit the people, the charge is lower than full contract staffing. Lifeline Crew\'s payroll charge is {{FEE}}.',
     faqs: [
       { q: 'What is payroll outsourcing in staffing?', a: 'Payroll outsourcing is a service where an agency employs people that the client has selected, and runs their salary, PF, ESI and statutory records, while the client manages their daily work. The client pays one monthly invoice. Lifeline Crew offers payroll outsourcing to employers across Tamil Nadu.' },
       { q: 'How is payroll outsourcing different from contract staffing?', a: 'In contract staffing the agency recruits the workers and replaces those who leave. In payroll outsourcing you bring the people and the agency only handles employment, salary and compliance. Payroll outsourcing therefore costs less, but recruitment and replacement stay with you.' },

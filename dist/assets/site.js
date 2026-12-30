@@ -53,14 +53,16 @@
     if (f.reportValidity && !f.reportValidity()) return;
     var o = {}, els = f.elements;
     for (var j = 0; j < els.length; j++) if (els[j].name) o[els[j].name] = String(els[j].value || '').trim();
+    var n = parseInt(o.headcount, 10) || 0;
+    o.qualified = n >= (+f.getAttribute('data-min') || 5) && o.by !== 'Just planning' ? 'yes' : 'no';
     var msg = 'Hi Lifeline Crew, I need staff.' +
-      '\nIndustry: ' + o.industry + '\nRole: ' + o.role + '\nHow many: ' + o.headcount +
-      '\nCity: ' + o.city + '\nNeeded by: ' + o.by + '\nName / company: ' + o.name +
+      '\nRole: ' + o.role + '\nHow many: ' + o.headcount + (o.industry ? '\nIndustry: ' + o.industry : '') +
+      '\nWork location: ' + o.city + '\nStart: ' + o.by + '\nCompany: ' + o.name + '\nPhone: ' + o.phone +
       '\n\nRef: ' + SRC;
     o.source = SRC; o.page = location.pathname; o.time = new Date().toISOString();
     var ep = f.getAttribute('data-endpoint');
     if (ep && navigator.sendBeacon) { try { navigator.sendBeacon(ep, new Blob([JSON.stringify(o)], { type: 'text/plain' })); } catch (err) {} }
-    w.gtag('event', 'lead_submit', { industry: o.industry, city: o.city, headcount: o.headcount, lead_source: SRC.split(' ')[0] });
+    w.gtag('event', 'lead_submit', { form: 'quote', role: o.role, city: o.city, headcount: n, qualified: o.qualified, lead_source: SRC.split(' ')[0] });
     setTimeout(function () { location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }, 150);
   });
 

@@ -63,7 +63,9 @@ const ICON = {
   chat: sv('<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>'),
   close: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
 };
-const INDUSTRY_ICON = { 'it-companies': 'laptop', 'bpo-call-centres': 'headset', 'office-staff': 'briefcase', manufacturing: 'factory', automobile: 'car', pharma: 'flask', 'textile-garments': 'shirt', 'retail-showrooms': 'bag', 'spas-salons': 'scissors', 'hospitals-clinics': 'hospital', 'hostels-service-apartments': 'bed', ecommerce: 'box', 'logistics-warehousing': 'truck', 'mobile-phone-manufacturing': 'mobile' };
+ICON.home = sv('<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>');
+ICON.download = sv('<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>');
+const INDUSTRY_ICON = { 'it-parks-offices': 'home', 'apartments-gated-communities': 'home', 'it-companies': 'laptop', 'bpo-call-centres': 'headset', 'office-staff': 'briefcase', manufacturing: 'factory', automobile: 'car', pharma: 'flask', 'textile-garments': 'shirt', 'retail-showrooms': 'bag', 'spas-salons': 'scissors', 'hospitals-clinics': 'hospital', 'hostels-service-apartments': 'bed', ecommerce: 'box', 'logistics-warehousing': 'truck', 'mobile-phone-manufacturing': 'mobile' };
 const indIcon = (slug) => ICON[INDUSTRY_ICON[slug] || 'briefcase'];
 
 // ---------- WhatsApp and call links ----------
@@ -151,26 +153,25 @@ function addressHtml() {
 }
 const mapsUrl = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.mapQuery || addressText())}`;
 
-const INDUSTRY_OPTS = () => require('../data/industries').map((i) => i.name);
 const CITY_OPTS = () => require('../data/cities').map((c) => c.name);
 
-function quoteForm({ industry = '', city = '', service = '', id = 'quote' } = {}) {
-  const opt = (list, sel) => list.map((v) => `<option${v === sel ? ' selected' : ''}>${esc(v)}</option>`).join('');
-  const models = ['Permanent placement', 'Contract staffing', 'Bulk hiring', ...(C.payrollOutsourcing ? ['Payroll outsourcing'] : []), 'Not sure yet'];
-  return `<form class="quote" id="quote-form" action="https://wa.me/${C.wa}" method="get"${C.leadEndpoint ? ` data-endpoint="${esc(C.leadEndpoint)}"` : ''}>
-<div class="quote-head"><span class="badge">${ICON.wa} Replies on WhatsApp</span><h2 id="${id}">Get a quote in 60 seconds</h2>
-<p class="fine">Fill six details. WhatsApp opens with your message ready to send. Nothing is sent until you press send.</p></div>
+// Bulk-quote form. Six fields. Industry travels as a hidden field so the lead sheet can group leads.
+// The city box accepts any place; the list only suggests. site.js marks orders of C.minOrder or more as qualified.
+function quoteForm({ industry = '', city = '', role = '', service = '', id = 'quote' } = {}) {
+  return `<form class="quote" id="quote-form" data-min="${C.minOrder}" action="https://wa.me/${C.wa}" method="get"${C.leadEndpoint ? ` data-endpoint="${esc(C.leadEndpoint)}"` : ''}>
+<input type="hidden" name="industry" value="${esc(industry)}"><input type="hidden" name="model" value="${esc(service)}">
+<div class="quote-head"><span class="badge">${ICON.wa} Replies on WhatsApp</span><h2 id="${id}">Get a bulk staff quote</h2>
+<p class="fine">For orders of ${C.minOrder} people or more. WhatsApp opens with your message ready to send.</p></div>
 <div class="row">
-<div class="field"><label for="f-ind">Industry</label><select id="f-ind" name="industry" required><option value="">Choose industry</option>${opt(INDUSTRY_OPTS(), industry)}<option>Other</option></select></div>
-<div class="field"><label for="f-model">Hiring model</label><select id="f-model" name="model"><option value="">Choose (optional)</option>${opt(models, service)}</select></div>
-<div class="field"><label for="f-role">Role needed</label><input id="f-role" name="role" required placeholder="e.g. machine operators" autocomplete="off"></div>
-<div class="field"><label for="f-n">How many people</label><input id="f-n" name="headcount" required inputmode="numeric" pattern="[0-9]{1,5}" placeholder="e.g. 25"></div>
-<div class="field"><label for="f-city">Work location</label><select id="f-city" name="city" required><option value="">Choose city</option>${opt(CITY_OPTS(), city)}<option>Other Tamil Nadu district</option></select></div>
-<div class="field"><label for="f-by">Needed by</label><select id="f-by" name="by" required><option value="">Choose</option><option>Within a week</option><option>Within 2 weeks</option><option>Within a month</option><option>Just planning</option></select></div>
-<div class="field full"><label for="f-name">Your name or company</label><input id="f-name" name="name" required autocomplete="organization" placeholder="e.g. Priya, ABC Components"></div>
+<div class="field"><label for="f-role">Role needed</label><input id="f-role" name="role" required value="${esc(role)}" placeholder="e.g. housekeeping staff" autocomplete="off"></div>
+<div class="field"><label for="f-n">How many people</label><input id="f-n" name="headcount" required inputmode="numeric" pattern="[0-9]{1,5}" title="Enter a number" placeholder="e.g. 25"></div>
+<div class="field"><label for="f-city">Work location</label><input id="f-city" name="city" required value="${esc(city)}" list="f-cities" placeholder="Area and city" autocomplete="off"><datalist id="f-cities">${CITY_OPTS().map((c) => `<option value="${esc(c)}"></option>`).join('')}</datalist></div>
+<div class="field"><label for="f-by">Start date</label><select id="f-by" name="by" required><option value="">Choose</option><option>Within a week</option><option>Within 2 weeks</option><option>Within a month</option><option>Within 60 days</option><option>Just planning</option></select></div>
+<div class="field"><label for="f-name">Company</label><input id="f-name" name="name" required autocomplete="organization" placeholder="Company name"></div>
+<div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" pattern="[+0-9 \\-]{10,16}" title="Enter a 10-digit phone number" placeholder="10-digit number"></div>
 </div>
 <div class="cta-row"><button class="btn btn-wa btn-lg" type="submit">${ICON.wa}Send on WhatsApp</button>${callBtn('form', 'Or call ' + C.phoneDisplay, 'btn-ghost')}</div>
-<p class="fine">For employers hiring staff. Looking for a job? See <a href="/jobs/">jobs</a>. We use your details only to reply to this enquiry. <a href="/privacy/">Privacy notice</a>.</p>
+<p class="fine">Looking for a job? See <a href="/jobs/">jobs</a>. We use these details only to reply. <a href="/privacy/">Privacy notice</a>.</p>
 </form>`;
 }
 
@@ -179,7 +180,7 @@ function breadcrumbs(items) {
   return `<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>${items.map((b, i) => `<li>${i < items.length - 1 ? `<a href="${b.path}">${esc(b.name)}</a>` : `<span aria-current="page">${esc(b.name)}</span>`}</li>`).join('')}</ol></div></nav>`;
 }
 
-const NAV = [['/services/', 'Services'], ['/industries/', 'Industries'], ['/cities/', 'Cities'], ['/guides/', 'Guides'], ['/answers/', 'Answers'], ['/about/', 'About'], ['/contact/', 'Contact']];
+const NAV = [['/services/', 'Services'], ['/roles/', 'Roles'], ['/industries/', 'Industries'], ['/cities/', 'Cities'], ['/guides/', 'Guides'], ['/answers/', 'Answers'], ['/about/', 'About'], ['/contact/', 'Contact']];
 function header(current) {
   const link = ([h, l]) => `<a href="${h}"${current && current.startsWith(h) ? ' aria-current="page"' : ''}>${l}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
@@ -194,6 +195,7 @@ function header(current) {
 function footer(context) {
   const inds = require('../data/industries');
   const cities = require('../data/cities');
+  const roles = require('../data/roles');
   const services = require('../data/services').filter((s) => s.slug !== 'payroll-outsourcing' || C.payrollOutsourcing);
   return `<footer class="ftr"><div class="wrap">
 <div class="ftr-cta"><div><h2>Tell us who you need. We'll take it from there.</h2><p>Role, headcount, location and date. One WhatsApp message is enough to start.</p></div><div class="cta-row">${waBtn('footer_cta', DEFAULT_WA, 'WhatsApp ' + C.phoneDisplay)}${callBtn('footer_cta', 'Call now', 'btn-ghost-light')}</div></div>
@@ -207,11 +209,12 @@ function footer(context) {
 ${C.googleRating ? `<p class="ftr-rating">${ICON.star}<span><strong>${C.googleRating.rating}</strong> on Google · ${C.googleRating.count} reviews <small>(as of ${C.googleRating.asOf})</small></span></p>` : ''}
 </div>
 <div><h2>Services</h2><ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join('')}<li><a href="/services/">All services</a></li></ul>
-<h2>More</h2><ul><li><a href="/answers/">Staffing questions answered</a></li><li><a href="/guides/">Hiring guides</a></li><li><a href="/ta/" lang="ta" hreflang="ta-IN">தமிழில் படிக்க</a></li><li><a href="/jobs/">Jobs (for job seekers)</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<h2>Roles</h2><ul>${roles.slice(0, 5).map((r) => `<li><a href="/roles/${r.slug}/">${esc(r.name)}</a></li>`).join('')}<li><a href="/roles/">All roles</a></li></ul>
+<h2>More</h2><ul><li><a href="/answers/">Staffing questions answered</a></li><li><a href="/guides/">Hiring guides</a></li><li><a href="/resources/">Rates and formats</a></li><li><a href="/ta/" lang="ta" hreflang="ta-IN">தமிழில் படிக்க</a></li><li><a href="/jobs/">Jobs (for job seekers)</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 <div><h2>Industries</h2><ul>${inds.slice(0, 9).map((i) => `<li><a href="/industries/${i.slug}/">${esc(i.name)}</a></li>`).join('')}<li><a href="/industries/">All industries</a></li></ul></div>
 <div><h2>Cities</h2><ul>${cities.slice(0, 9).map((c) => `<li><a href="/cities/${c.slug}/">${esc(c.name)}</a></li>`).join('')}<li><a href="/cities/">All cities</a></li></ul></div>
 </div>
-<p class="copy">© ${new Date(C.updated).getFullYear()} Lifeline Crew · Aminjikarai, Chennai · Content updated ${C.updatedDisplay}</p>
+<p class="copy">© ${new Date(C.updated).getFullYear()} Lifeline Crew · Aminjikarai, Chennai · Site updated ${C.phase1Display}</p>
 </div></footer>
 ${picker(context)}
 <div class="sbar" role="navigation" aria-label="Quick contact"><a class="c" href="tel:${C.tel}" data-loc="sticky_bar">${ICON.phone}Call</a><a class="p" href="/contact/#quote" data-open-picker data-loc="sticky_bar">${ICON.chat}Choose staff</a><a class="w" href="${esc(waHref(context ? context.text : DEFAULT_WA))}" data-loc="sticky_bar">${ICON.wa}WhatsApp</a></div>`;
@@ -284,12 +287,12 @@ function finalCta(waText, title = 'Need staff? Message us now.') {
   return `<section class="final"><div class="wrap"><div class="final-card"><h2>${esc(title)}</h2><p>Send the role, how many people and when you need them. We reply on WhatsApp during working hours with questions or a written quote.</p><div class="cta-row">${waBtn('final_cta', waText, 'WhatsApp ' + C.phoneDisplay, 'btn-lg')}${callBtn('final_cta', 'Call ' + C.phoneDisplay, 'btn-light btn-lg')}</div></div></div></section>`;
 }
 
-function page({ path: p, title, description, body, crumbs = [], schema = [], noindex = false, ogType = 'website', pageType = 'WebPage', waContext = null, lang = 'en-IN', alternates = null }) {
+function page({ path: p, title, description, body, crumbs = [], schema = [], noindex = false, ogType = 'website', pageType = 'WebPage', waContext = null, lang = 'en-IN', alternates = null, updated = C.updated }) {
   const canonical = C.url + p;
   const gaTag = C.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${C.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${C.ga4}');</script>` : '';
   const webPage = noindex ? null : {
     '@type': pageType, '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: lang,
-    isPartOf: { '@id': `${C.url}/#website` }, about: { '@id': `${C.url}/#org` }, dateModified: C.updated,
+    isPartOf: { '@id': `${C.url}/#website` }, about: { '@id': `${C.url}/#org` }, dateModified: updated,
     primaryImageOfPage: { '@type': 'ImageObject', url: `${C.url}/assets/og-default.png` },
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.summary'] },
     ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),

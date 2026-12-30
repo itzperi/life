@@ -1,6 +1,6 @@
 # JSON-LD schema blocks
 
-Extracted from the built pages on 2026-11-12. Every page carries the EmploymentAgency node and a WebPage node with a speakable selector; page types add BreadcrumbList, Service, FAQPage, HowTo, ItemList, Article, Person, AboutPage or ContactPage. FAQPage includes only questions whose answers contain no unconfirmed facts. No Review or AggregateRating markup is used.
+Extracted from the built pages (content of 2026-12-30). Every page carries the EmploymentAgency node and a WebPage node with a speakable selector; page types add BreadcrumbList, Service, FAQPage, HowTo, ItemList, Article, Person, AboutPage or ContactPage. FAQPage includes only questions whose answers contain no unconfirmed facts. No Review or AggregateRating markup is used.
 
 Validate after launch with https://validator.schema.org and https://search.google.com/test/rich-results.
 
@@ -12,22 +12,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -129,7 +129,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
       ],
       "description": "Lifeline Crew is a Chennai-based manpower supply and recruitment agency. It supplies staff to employers across Tamil Nadu through permanent placement, contract staffing and bulk hiring.",
       "founder": {
-        "@id": "https://www.lifelineplacements.com/about/#founder"
+        "@id": "https://www.lifelinecrew.in/about/#founder"
       },
       "knowsAbout": [
         "IT companies",
@@ -183,7 +183,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "itemOffered": {
               "@type": "Service",
               "name": "Permanent placement",
-              "url": "https://www.lifelineplacements.com/services/permanent-placement/"
+              "url": "https://www.lifelinecrew.in/services/permanent-placement/"
             }
           },
           {
@@ -191,7 +191,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "itemOffered": {
               "@type": "Service",
               "name": "Contract staffing",
-              "url": "https://www.lifelineplacements.com/services/contract-staffing/"
+              "url": "https://www.lifelinecrew.in/services/contract-staffing/"
             }
           },
           {
@@ -199,7 +199,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "itemOffered": {
               "@type": "Service",
               "name": "Bulk hiring",
-              "url": "https://www.lifelineplacements.com/services/bulk-hiring/"
+              "url": "https://www.lifelinecrew.in/services/bulk-hiring/"
             }
           },
           {
@@ -207,7 +207,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "itemOffered": {
               "@type": "Service",
               "name": "Payroll outsourcing",
-              "url": "https://www.lifelineplacements.com/services/payroll-outsourcing/"
+              "url": "https://www.lifelinecrew.in/services/payroll-outsourcing/"
             }
           }
         ]
@@ -215,8 +215,8 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.lifelineplacements.com/#website",
-      "url": "https://www.lifelineplacements.com/",
+      "@id": "https://www.lifelinecrew.in/#website",
+      "url": "https://www.lifelinecrew.in/",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
@@ -224,26 +224,26 @@ Validate after launch with https://validator.schema.org and https://search.googl
       ],
       "inLanguage": "en-IN",
       "publisher": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       }
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelineplacements.com/#webpage",
-      "url": "https://www.lifelineplacements.com/",
+      "@id": "https://www.lifelinecrew.in/#webpage",
+      "url": "https://www.lifelinecrew.in/",
       "name": "Manpower Supply Agency in Tamil Nadu | Lifeline Crew",
       "description": "Lifeline Crew supplies factory, BPO, office, housekeeping, hospital and retail staff to employers across Tamil Nadu. WhatsApp +91 99622 99076 for a quote today.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -316,7 +316,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "HowTo",
-      "@id": "https://www.lifelineplacements.com/#howto",
+      "@id": "https://www.lifelinecrew.in/#howto",
       "name": "How to hire staff through Lifeline Crew",
       "totalTime": "P7D",
       "step": [
@@ -350,7 +350,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
 }
 ```
 
-## /services/contract-staffing/
+## /roles/housekeeping-staff/
 
 ```json
 {
@@ -358,22 +358,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -394,21 +394,21 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelineplacements.com/services/contract-staffing/#webpage",
-      "url": "https://www.lifelineplacements.com/services/contract-staffing/",
-      "name": "Contract Staffing Services in Tamil Nadu | Lifeline",
-      "description": "Contract workers on our payroll for factories, warehouses, hospitals and offices in Tamil Nadu. We handle wages, PF, ESI and replacements. WhatsApp us today.",
+      "@id": "https://www.lifelinecrew.in/roles/housekeeping-staff/#webpage",
+      "url": "https://www.lifelinecrew.in/roles/housekeeping-staff/",
+      "name": "Housekeeping Staff Suppliers in Tamil Nadu | Lifeline Crew",
+      "description": "Contract housekeeping staff for offices, factories, hospitals, hotels and apartments across Tamil Nadu. Order 5 or more people. WhatsApp +91 99622 99076 now.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -418,41 +418,196 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelineplacements.com/services/contract-staffing/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/roles/housekeeping-staff/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelineplacements.com/services/contract-staffing/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/roles/housekeeping-staff/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.lifelineplacements.com/"
+          "item": "https://www.lifelinecrew.in/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Services",
-          "item": "https://www.lifelineplacements.com/services/"
+          "name": "Roles",
+          "item": "https://www.lifelinecrew.in/roles/"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Contract staffing",
-          "item": "https://www.lifelineplacements.com/services/contract-staffing/"
+          "name": "Housekeeping staff",
+          "item": "https://www.lifelinecrew.in/roles/housekeeping-staff/"
         }
       ]
     },
     {
       "@type": "Service",
-      "@id": "https://www.lifelineplacements.com/services/contract-staffing/#service",
+      "@id": "https://www.lifelinecrew.in/roles/housekeeping-staff/#service",
+      "name": "Housekeeping Staff Supply for Companies in Tamil Nadu",
+      "serviceType": "Manpower supply",
+      "description": "Lifeline Crew supplies housekeeping staff to offices, factories, hospitals, hotels and apartment complexes across Tamil Nadu. You can order cleaners, pantry staff, washroom attendants and supervisors, on contract or on your own payroll. Helpers can join in 48 hours once the requirement is agreed in writing. Send the site type, area and shift timings for a quote.",
+      "provider": {
+        "@id": "https://www.lifelinecrew.in/#org"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Tamil Nadu"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "Employers ordering five or more staff"
+      },
+      "url": "https://www.lifelinecrew.in/roles/housekeeping-staff/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the smallest housekeeping order you take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We work with organisations that need five or more people at one time, for example an office floor, a factory canteen block or an apartment complex. For fewer people, tell us anyway: if you have several sites nearby, the combined headcount may be enough to plan a crew and relief cover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the price include cleaning materials?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if you ask for it. A manpower quote covers wages, statutory dues, the service charge and GST. Chemicals, consumables, machines and uniforms should appear as separate lines, so you can see whether a cheap total has simply left them out. Our own charge is quoted in writing for each requirement before you commit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a cleaner is absent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On contract orders, agree a relief plan before the start date: how many trained relief people are named, by what time a replacement reaches the site, and how unfilled shifts are deducted from the invoice. Replacement terms for people who leave are set out in writing with every quote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can housekeeping staff also do security duty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Guarding a premises is a licensed activity. Only an agency holding a PSARA licence may supply guards, so a housekeeping crew should not be asked to control gates or check bags. Keep the two contracts separate, even if the same facility manager runs both."
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+## /services/contract-staffing/
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EmploymentAgency",
+      "@id": "https://www.lifelinecrew.in/#org",
+      "name": "Lifeline Crew",
+      "alternateName": [
+        "Lifeline Placements",
+        "Life Line Placements"
+      ],
+      "url": "https://www.lifelinecrew.in/",
+      "telephone": "+919962299076",
+      "email": "lifelineplacements@gmail.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chennai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN",
+        "streetAddress": "4th Floor, Nelson Towers, A Wing, No. 51/117, Nelson Manickam Road, Aminjikarai",
+        "postalCode": "600029"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Life%20Line%20Placements%2C%20Nelson%20Towers%2C%20Nelson%20Manickam%20Road%2C%20Aminjikarai%2C%20Chennai%20600029",
+      "areaServed": {
+        "@type": "State",
+        "name": "Tamil Nadu",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "India"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.lifelinecrew.in/services/contract-staffing/#webpage",
+      "url": "https://www.lifelinecrew.in/services/contract-staffing/",
+      "name": "Contract Staffing Services in Tamil Nadu | Lifeline",
+      "description": "Contract workers on our payroll for factories, warehouses, hospitals and offices in Tamil Nadu. We handle wages, PF, ESI and replacements. WhatsApp us today.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@id": "https://www.lifelinecrew.in/#website"
+      },
+      "about": {
+        "@id": "https://www.lifelinecrew.in/#org"
+      },
+      "dateModified": "2026-11-12",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "h1",
+          ".summary"
+        ]
+      },
+      "breadcrumb": {
+        "@id": "https://www.lifelinecrew.in/services/contract-staffing/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.lifelinecrew.in/services/contract-staffing/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.lifelinecrew.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.lifelinecrew.in/services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Contract staffing",
+          "item": "https://www.lifelinecrew.in/services/contract-staffing/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.lifelinecrew.in/services/contract-staffing/#service",
       "name": "Contract staffing",
       "serviceType": "Contract staffing",
       "description": "Contract staffing means the workers you need stay on the Lifeline Crew payroll while they work at your site under your supervision. We pay wages, PF and ESI, keep attendance and wage records, and send you one monthly invoice. If someone leaves or stays absent, we send a replacement. It suits helpers, operators, packers, housekeeping, warehouse and front-office roles. First batches can be ready within 48 hours for helpers and 7 days for skilled roles.",
       "provider": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "areaServed": {
         "@type": "State",
@@ -462,7 +617,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
         "@type": "BusinessAudience",
         "name": "Employers in Tamil Nadu"
       },
-      "url": "https://www.lifelineplacements.com/services/contract-staffing/",
+      "url": "https://www.lifelinecrew.in/services/contract-staffing/",
       "availableChannel": {
         "@type": "ServiceChannel",
         "serviceUrl": "https://wa.me/919962299076",
@@ -521,22 +676,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -557,21 +712,21 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelineplacements.com/industries/pharma/#webpage",
-      "url": "https://www.lifelineplacements.com/industries/pharma/",
+      "@id": "https://www.lifelinecrew.in/industries/pharma/#webpage",
+      "url": "https://www.lifelinecrew.in/industries/pharma/",
       "name": "Pharma Manpower Consultancy in Tamil Nadu | Lifeline",
       "description": "Production chemists, QC analysts, packing staff and pharmacists for pharma units at Alathur, Gummidipoondi and Chennai distributors. WhatsApp or call us today.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "dateModified": "2026-11-12",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -581,41 +736,41 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelineplacements.com/industries/pharma/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/industries/pharma/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelineplacements.com/industries/pharma/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/industries/pharma/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.lifelineplacements.com/"
+          "item": "https://www.lifelinecrew.in/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Industries",
-          "item": "https://www.lifelineplacements.com/industries/"
+          "item": "https://www.lifelinecrew.in/industries/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Pharma",
-          "item": "https://www.lifelineplacements.com/industries/pharma/"
+          "item": "https://www.lifelinecrew.in/industries/pharma/"
         }
       ]
     },
     {
       "@type": "Service",
-      "@id": "https://www.lifelineplacements.com/industries/pharma/#service",
+      "@id": "https://www.lifelinecrew.in/industries/pharma/#service",
       "name": "Pharma Manpower Supply in Chennai and Tamil Nadu",
       "serviceType": "Manpower supply and recruitment",
       "description": "Lifeline Crew supplies staff to pharmaceutical manufacturers, API units, formulation plants and pharma distributors in Tamil Nadu. We fill production chemists and operators, QC and QA executives, packing line staff, warehouse assistants and registered pharmacists. Demand comes from the SIDCO pharma estate at Alathur near Thiruporur, from Gummidipoondi in Tiruvallur district, and from distributors and stockists across Chennai. Profiles can be shared within 48 hours for helpers and 7 days for skilled roles. WhatsApp or call +91 99622 99076 to discuss your vacancy.",
       "provider": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "areaServed": {
         "@type": "State",
@@ -625,7 +780,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
         "@type": "BusinessAudience",
         "name": "Pharma employers"
       },
-      "url": "https://www.lifelineplacements.com/industries/pharma/",
+      "url": "https://www.lifelinecrew.in/industries/pharma/",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Pharma roles",
@@ -767,22 +922,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -803,21 +958,21 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelineplacements.com/cities/kanchipuram/#webpage",
-      "url": "https://www.lifelineplacements.com/cities/kanchipuram/",
+      "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#webpage",
+      "url": "https://www.lifelinecrew.in/cities/kanchipuram/",
       "name": "Manpower Supply in Sriperumbudur and Oragadam | Lifeline",
       "description": "Operators, assemblers, quality and stores staff for plants in Sriperumbudur, Irungattukottai and Oragadam, sent from Chennai; WhatsApp or call +91 99622 99076.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
-      "dateModified": "2026-11-12",
+      "dateModified": "2026-12-30",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -827,41 +982,41 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelineplacements.com/cities/kanchipuram/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelineplacements.com/cities/kanchipuram/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.lifelineplacements.com/"
+          "item": "https://www.lifelinecrew.in/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Cities",
-          "item": "https://www.lifelineplacements.com/cities/"
+          "item": "https://www.lifelinecrew.in/cities/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Kanchipuram",
-          "item": "https://www.lifelineplacements.com/cities/kanchipuram/"
+          "item": "https://www.lifelinecrew.in/cities/kanchipuram/"
         }
       ]
     },
     {
       "@type": "Service",
-      "@id": "https://www.lifelineplacements.com/cities/kanchipuram/#service",
+      "@id": "https://www.lifelinecrew.in/cities/kanchipuram/#service",
       "name": "Manpower Supply and Recruitment in Kanchipuram District",
       "serviceType": "Manpower supply and recruitment",
       "description": "Lifeline Crew supplies workers to plants in Sriperumbudur, Irungattukottai and Oragadam, and to employers in Kanchipuram town. Typical orders are machine operators, assembly line workers, quality inspectors, stores staff and housekeeping crews for car, two-wheeler, tyre and electronics factories. We work from our Chennai office in Aminjikarai, about an hour's drive from the SIPCOT estates, and can fill openings within 48 hours for helpers and 7 days for skilled roles. Plant HR teams in the Sriperumbudur belt can WhatsApp or call +91 99622 99076.",
       "provider": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "areaServed": {
         "@type": "City",
@@ -871,7 +1026,7 @@ Validate after launch with https://validator.schema.org and https://search.googl
           "name": "Tamil Nadu"
         }
       },
-      "url": "https://www.lifelineplacements.com/cities/kanchipuram/"
+      "url": "https://www.lifelinecrew.in/cities/kanchipuram/"
     },
     {
       "@type": "FAQPage",
@@ -899,6 +1054,14 @@ Validate after launch with https://validator.schema.org and https://search.googl
             "@type": "Answer",
             "text": "Yes, under contract staffing, workers are on our payroll, and we handle their PF and ESI contributions, wage slips and attendance records while they work at your plant. Our service charge for contract staffing is quoted in writing for each requirement before you commit, plus GST."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you also supply packers and housekeeping to vendor units around Oragadam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Component makers and logistics yards near the big plants often need 10 to 30 people for packing, material movement and cleaning, without the hostels that large companies run. We look within bus distance: Walajabad, Padappai, Sriperumbudur town and nearby villages. Share the shift timings and the nearest bus stop."
+          }
         }
       ]
     }
@@ -914,22 +1077,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -950,21 +1113,21 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "WebPage",
-      "@id": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/#webpage",
-      "url": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/",
+      "@id": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/#webpage",
+      "url": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/",
       "name": "Cost of Contract Staffing in Tamil Nadu: 2026 Breakdown",
       "description": "What a contract worker really costs in Tamil Nadu: wages, PF, ESI, bonus, gratuity, service charge and GST, with a worked example. WhatsApp us for a quote.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "dateModified": "2026-11-12",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -974,51 +1137,51 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.lifelineplacements.com/"
+          "item": "https://www.lifelinecrew.in/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://www.lifelineplacements.com/guides/"
+          "item": "https://www.lifelinecrew.in/guides/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "How Much Does Contract Staffing Cost in Tamil Nadu? (2026)",
-          "item": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/"
+          "item": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/"
         }
       ]
     },
     {
       "@type": "Article",
-      "@id": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/#article",
+      "@id": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/#article",
       "headline": "How Much Does Contract Staffing Cost in Tamil Nadu? (2026)",
       "description": "What a contract worker really costs in Tamil Nadu: wages, PF, ESI, bonus, gratuity, service charge and GST, with a worked example. WhatsApp us for a quote.",
       "datePublished": "2026-11-12",
       "dateModified": "2026-11-12",
       "author": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "reviewedBy": {
-        "@id": "https://www.lifelineplacements.com/about/#founder"
+        "@id": "https://www.lifelinecrew.in/about/#founder"
       },
       "publisher": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
-      "mainEntityOfPage": "https://www.lifelineplacements.com/guides/staffing-cost-tamil-nadu/",
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "mainEntityOfPage": "https://www.lifelinecrew.in/guides/staffing-cost-tamil-nadu/",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "inLanguage": "en-IN",
       "about": {
         "@type": "Thing",
@@ -1066,22 +1229,22 @@ Validate after launch with https://validator.schema.org and https://search.googl
   "@graph": [
     {
       "@type": "EmploymentAgency",
-      "@id": "https://www.lifelineplacements.com/#org",
+      "@id": "https://www.lifelinecrew.in/#org",
       "name": "Lifeline Crew",
       "alternateName": [
         "Lifeline Placements",
         "Life Line Placements"
       ],
-      "url": "https://www.lifelineplacements.com/",
+      "url": "https://www.lifelinecrew.in/",
       "telephone": "+919962299076",
       "email": "lifelineplacements@gmail.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/logo-512.png",
+        "url": "https://www.lifelinecrew.in/assets/logo-512.png",
         "width": 512,
         "height": 512
       },
-      "image": "https://www.lifelineplacements.com/assets/og-default.png",
+      "image": "https://www.lifelinecrew.in/assets/og-default.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Chennai",
@@ -1102,21 +1265,21 @@ Validate after launch with https://validator.schema.org and https://search.googl
     },
     {
       "@type": "AboutPage",
-      "@id": "https://www.lifelineplacements.com/about/#webpage",
-      "url": "https://www.lifelineplacements.com/about/",
+      "@id": "https://www.lifelinecrew.in/about/#webpage",
+      "url": "https://www.lifelinecrew.in/about/",
       "name": "About Lifeline Crew | Manpower Agency, Aminjikarai, Chennai",
       "description": "Who we are: Lifeline Crew, a manpower supply and recruitment agency in Aminjikarai, Chennai, serving employers across Tamil Nadu. Call +91 99622 99076.",
       "inLanguage": "en-IN",
       "isPartOf": {
-        "@id": "https://www.lifelineplacements.com/#website"
+        "@id": "https://www.lifelinecrew.in/#website"
       },
       "about": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "dateModified": "2026-11-12",
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://www.lifelineplacements.com/assets/og-default.png"
+        "url": "https://www.lifelinecrew.in/assets/og-default.png"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -1126,34 +1289,34 @@ Validate after launch with https://validator.schema.org and https://search.googl
         ]
       },
       "breadcrumb": {
-        "@id": "https://www.lifelineplacements.com/about/#breadcrumb"
+        "@id": "https://www.lifelinecrew.in/about/#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://www.lifelineplacements.com/about/#breadcrumb",
+      "@id": "https://www.lifelinecrew.in/about/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://www.lifelineplacements.com/"
+          "item": "https://www.lifelinecrew.in/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "About",
-          "item": "https://www.lifelineplacements.com/about/"
+          "item": "https://www.lifelinecrew.in/about/"
         }
       ]
     },
     {
       "@type": "Person",
-      "@id": "https://www.lifelineplacements.com/about/#founder",
+      "@id": "https://www.lifelinecrew.in/about/#founder",
       "name": "V. Arun Kumar",
       "jobTitle": "Head of Lifeline Crew",
       "worksFor": {
-        "@id": "https://www.lifelineplacements.com/#org"
+        "@id": "https://www.lifelinecrew.in/#org"
       },
       "hasCredential": {
         "@type": "EducationalOccupationalCredential",

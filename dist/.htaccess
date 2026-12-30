@@ -6,7 +6,7 @@ RewriteEngine On
 # Force HTTPS and www
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteRule ^(.*)$ https://www.lifelineplacements.com/$1 [R=301,L]
+RewriteRule ^(.*)$ https://www.lifelinecrew.in/$1 [R=301,L]
 # Old URLs
 RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^aboutus$ /about/ [R=301,L]

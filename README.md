@@ -14,8 +14,12 @@ npm run images   # re-render OG image and icons (needs Chrome or Edge)
 |---|---|
 | `src/config.js` | **All business facts.** Unknown facts no longer show chips: fee and replacement use the neutral wording in `factFallbacks`, and sentences about capacity, licences, years, people placed and candidate fees (wrapped in `[[...]]` in the data files) stay hidden until you fill the value and rebuild |
 | `src/data/services.js` | 4 service pages (permanent, contract, bulk, payroll), each with its own prefilled WhatsApp message |
-| `src/data/industries.js` | 14 industry pages |
-| `src/data/cities.js` | 20 city and district pages |
+| `src/data/industries.js`, `industries-more.js` | 14 + 2 industry pages |
+| `src/data/roles.js` | 10 role pages |
+| `src/data/focus.js` | City + role and industry + role pages |
+| `src/data/resources.js`, `answers-more.js` | 3 rate and format pages, 4 cost and hiring answers |
+| `src/data/wages.js` | Tamil Nadu minimum wages. **Update every April**, then rebuild |
+| `src/data/cities.js`, `cities-more.js` | 20 city and district pages |
 | `src/data/guides.js` | 4 guides |
 | `src/build.js` | Templates for home, hubs, about, contact, jobs and privacy; sitemap, robots, llms.txt, redirects |
 | `src/lib/layout.js` | Head, header, footer, sticky Call/WhatsApp bar, quote form, JSON-LD |
@@ -34,3 +38,6 @@ npm run images   # re-render OG image and icons (needs Chrome or Edge)
 8. Also: paid bridge `docs/08-paid-bridge.md`, lead tracking `docs/09-lead-tracking.md`, owner questions `docs/10-owner-questions.md`, 90-day plan `docs/11-90-day-plan.md`, fact sheet and rules `docs/00-facts-and-rules.md`
 9. GEO analysis (AI-citation readiness): `docs/13-geo-analysis.md`
 10. Lead machine plan (120 enquiries a day): `docs/14-lead-machine-plan.md`
+
+## After every deploy
+Run `npm run check:live`. It compares every live page with `url` in `src/config.js` and fails if the public address and the canonical address differ.

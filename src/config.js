@@ -3,7 +3,8 @@
 module.exports = {
   name: 'Lifeline Crew',
   alternateName: ['Lifeline Placements', 'Life Line Placements'], // earlier brand name, and the spelling on the current Google Business Profile
-  url: 'https://www.lifelineplacements.com', // no trailing slash
+  url: 'https://www.lifelinecrew.in', // no trailing slash. Must be the domain the site is served from: every canonical, sitemap and schema URL uses it
+  oldDomains: ['lifelineplacements.com', 'www.lifelineplacements.com'], // 301 to `url` (vercel.json and deploy/old-domain.htaccess are generated from this)
   phoneDisplay: '+91 99622 99076',
   tel: '+919962299076',
   wa: '919962299076',
@@ -76,4 +77,8 @@ module.exports = {
   leadEndpoint: '', // Google Apps Script web-app URL that appends form leads to the lead sheet (see docs/09-lead-tracking.md)
   updated: '2026-11-12',
   updatedDisplay: '12 Nov 2026',
+  // Date of the phase 1 content (role, city, resource and answer pages). Pages not changed in phase 1 keep `updated`.
+  phase1: '2026-12-30',
+  phase1Display: '30 Dec 2026',
+  minOrder: 5, // smallest order counted as a qualified enquiry
 };

@@ -14,7 +14,7 @@ Ref: direct /contact/
 
 The first part is the source and the second is the landing page. The person handling WhatsApp copies it into the lead sheet's **Source** column. The quote form also sends the same data to the sheet automatically, once the endpoint below is set.
 
-GA4 receives `call_click`, `whatsapp_click` (with `link_location`: header, hero, sticky_bar, final_cta, footer, form…) and `lead_submit` (with industry, city, headcount, lead_source).
+GA4 receives `call_click`, `whatsapp_click` (with `link_location`: header, hero, sticky_bar, final_cta, footer, form…) and `lead_submit` (with role, city, headcount, qualified yes/no, lead_source).
 
 ## UTM conventions (use exactly these)
 | Placement | Link |
@@ -32,7 +32,9 @@ Calls cannot carry a tag. Ask every caller: "How did you find us: Google Maps, G
 ## Lead sheet (Google Sheets) columns
 `Date | Time | Name / company | Phone | Industry | Role | Headcount | City | Needed by | Source | Landing page | Status (New / Qualified / Quoted / Won / Lost / Job seeker) | Quote value (Rs) | Quote date | Won date | Placements | Lost reason | Notes`
 
-**Qualified** means: an employer (not a job seeker), with a real role, a headcount, and a start date within 60 days.
+In the sheet below, the script fills the first 12 columns for form leads. The Status column starts as "Qualified?" for orders of 5 or more, and "New" for the rest.
+
+**Qualified** means: an employer (not a job seeker) who needs **5 or more people**, for a real role, with a work location and a start date within 60 days. The form marks this by itself: 5 or more people and a start date other than "Just planning". Check it on the call, because the form cannot tell an employer from a job seeker. Calls and direct WhatsApp messages must be marked by hand.
 
 ## Auto-append form leads (Google Apps Script)
 1. Create the sheet with the columns above and name the tab `Leads`.
@@ -47,8 +49,8 @@ function doPost(e) {
   sh.appendRow([
     Utilities.formatDate(now, 'Asia/Kolkata', 'yyyy-MM-dd'),
     Utilities.formatDate(now, 'Asia/Kolkata', 'HH:mm'),
-    d.name, '', d.industry, d.role, d.headcount, d.city, d.by,
-    parts[0] || '', parts[1] || d.page, 'New'
+    d.name, "'" + (d.phone || ''), d.industry, d.role, d.headcount, d.city, d.by,
+    parts[0] || '', parts[1] || d.page, d.qualified === 'yes' ? 'Qualified?' : 'New'
   ]);
   return ContentService.createTextOutput('ok');
 }
@@ -57,7 +59,9 @@ function doPost(e) {
 4. Put it in `src/config.js` → `leadEndpoint`, then rebuild and redeploy.
 5. Test: submit the form on the live site. A row appears, and WhatsApp opens with the message.
 
-The form posts only what the employer typed, plus the source and page. Phone numbers arrive through WhatsApp itself. Copy the number into the sheet when you reply.
+The form posts only what the employer typed, plus the source and page. The phone number is now a form field, so it reaches the sheet even if the person never presses send in WhatsApp. For calls and direct WhatsApp messages, type the number in yourself.
+
+The brief for this project is SEO, AEO and GEO only. The rows above for ads, social and broadcasts are kept only so that such a lead is not counted as search.
 
 ## Weekly numbers to pull (for 07-weekly-report-template.md)
 - Leads by source: count the sheet rows by Source (for calls, use the caller's answer).

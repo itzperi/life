@@ -7,6 +7,105 @@
   "redirects": [
     {
       "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/",
+      "permanent": true
+    },
+    {
+      "source": "/aboutus",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/about/",
+      "permanent": true
+    },
+    {
+      "source": "/aboutus.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/services/",
+      "permanent": true
+    },
+    {
+      "source": "/enquiry",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/enquiry.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lifelineplacements\\.com"
+        }
+      ],
+      "destination": "https://www.lifelinecrew.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
       "destination": "/",
       "permanent": true
     },

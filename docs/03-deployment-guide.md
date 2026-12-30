@@ -1,5 +1,7 @@
 # Deployment guide
 
+> **30 December 2026:** the main domain is www.lifelinecrew.in, on Vercel. After each deploy run `npm run check:live`. The old domain lifelineplacements.com needs `deploy/old-domain.htaccess` uploaded to its present hosting as `.htaccess` (save the old file first). Launch-day steps are in `docs/17-phase-1-report.md`. The Cloudflare steps below are only for a move away from Vercel.
+
 The site is plain static HTML generated into `dist/`. It needs no database, no PHP and no WordPress. Any static host works.
 
 ## 0. Build locally
@@ -15,13 +17,13 @@ To change a fact (address, turnaround, fees, GA4 ID, lead-sheet URL), edit `src/
 ## Option A (recommended): Cloudflare Pages, free
 Why: free SSL, a CDN with edge locations in Chennai and Mumbai, HTTP/3, automatic compression. It also reads the `_redirects` and `_headers` files.
 
-1. Create a free Cloudflare account and add the site `lifelineplacements.com`. Cloudflare copies the existing DNS records.
+1. Create a free Cloudflare account and add the site `lifelinecrew.in`. Cloudflare copies the existing DNS records.
 2. At the domain registrar, change the nameservers to the two Cloudflare gives you. Keep the old hosting live until the new site is tested.
 3. Upload the site. Either:
    - Workers & Pages → Create → Pages → **Upload assets** → drag the `dist` folder, or
    - from this machine: `npx wrangler pages deploy dist --project-name lifeline-placements` (wrangler is already installed).
-4. Pages project → Custom domains → add `www.lifelineplacements.com` and `lifelineplacements.com`.
-5. Rules → Redirect Rules → redirect `lifelineplacements.com/*` to `https://www.lifelineplacements.com/${1}` (301), so there is one canonical host.
+4. Pages project → Custom domains → add `www.lifelinecrew.in` and `lifelinecrew.in`.
+5. Rules → Redirect Rules → redirect `lifelinecrew.in/*` to `https://www.lifelinecrew.in/${1}` (301), so there is one canonical host.
 6. SSL/TLS → set to **Full**, and turn on **Always Use HTTPS**.
 7. Email: if the gmail address is the only mailbox, there are no MX records to move. If a domain mailbox exists, check that its MX records were copied in step 1.
 
@@ -41,15 +43,15 @@ Why: free SSL, a CDN with edge locations in Chennai and Mumbai, HTTP/3, automati
 | /services, /services.html | /industries/ |
 | /enquiry, /enquiry.html | /contact/ |
 
-Test after launch: `curl -I https://www.lifelineplacements.com/aboutus.html` should return `301` with `location: /about/`.
+Test after launch: `curl -I https://www.lifelinecrew.in/aboutus.html` should return `301` with `location: /about/`.
 
 ## After go-live (Week 1)
-1. **Google Search Console:** add a Domain property (DNS TXT verification works through Cloudflare). Submit `https://www.lifelineplacements.com/sitemap.xml`. Use URL Inspection → Request indexing for the home page, /cities/chennai/ and the top 5 industry pages.
+1. **Google Search Console:** add a Domain property (DNS TXT verification works through Cloudflare). Submit `https://www.lifelinecrew.in/sitemap.xml`. Use URL Inspection → Request indexing for the home page, /cities/chennai/ and the top 5 industry pages.
 2. **Bing Webmaster Tools:** import from Search Console and submit the sitemap. Bing's index feeds Copilot and is used by ChatGPT search.
 3. **IndexNow:** on Cloudflare, enable Caching → Configuration → **Crawler Hints** (it sends IndexNow automatically). On Apache, generate a key in Bing Webmaster → IndexNow, place `<key>.txt` in the site root, and ping `https://api.indexnow.org/indexnow?url=<changed-url>&key=<key>` after each update.
 4. **GA4:** create a property, copy the `G-…` ID into `config.ga4`, rebuild and redeploy. In GA4 → Admin → Events, mark `whatsapp_click`, `call_click` and `lead_submit` as key events.
 5. **Lead sheet:** follow `09-lead-tracking.md` and put the Apps Script URL into `config.leadEndpoint`.
-6. **Business Profile:** set the website to `https://www.lifelineplacements.com/cities/chennai/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
+6. **Business Profile:** set the website to `https://www.lifelinecrew.in/cities/chennai/?utm_source=google&utm_medium=organic&utm_campaign=gbp`.
 7. Run PageSpeed Insights (pagespeed.web.dev) on the live home page and on one industry and one city page, and record the results in the first weekly report.
 
 ## Updating content

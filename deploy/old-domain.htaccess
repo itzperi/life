@@ -1,0 +1,12 @@
+# Upload to the web root of lifelineplacements.com as .htaccess (keep a copy of the present file first).
+# Sends every old page to its new address in one permanent (301) step. Email for the domain is not affected.
+RewriteEngine On
+RewriteRule ^index\.html$ https://www.lifelinecrew.in/ [R=301,L]
+RewriteRule ^aboutus/?$ https://www.lifelinecrew.in/about/ [R=301,L]
+RewriteRule ^aboutus\.html/?$ https://www.lifelinecrew.in/about/ [R=301,L]
+RewriteRule ^contactus/?$ https://www.lifelinecrew.in/contact/ [R=301,L]
+RewriteRule ^contactus\.html/?$ https://www.lifelinecrew.in/contact/ [R=301,L]
+RewriteRule ^services\.html/?$ https://www.lifelinecrew.in/services/ [R=301,L]
+RewriteRule ^enquiry/?$ https://www.lifelinecrew.in/contact/ [R=301,L]
+RewriteRule ^enquiry\.html/?$ https://www.lifelinecrew.in/contact/ [R=301,L]
+RewriteRule ^(.*)$ https://www.lifelinecrew.in/$1 [R=301,L]

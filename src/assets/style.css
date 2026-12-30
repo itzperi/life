@@ -399,3 +399,11 @@ h1,h2{overflow-wrap:break-word}
 .hero-grid>*{min-width:0}
 @media(max-width:480px){.btn{white-space:normal;text-align:center}}
 html[lang=ta-IN] body{font-family:"Noto Sans Tamil","Nirmala UI",Latha,var(--font)}
+
+/* phase 1 pages */
+.guide-grid>*{min-width:0}
+.copybox{border:1px dashed var(--teal);border-radius:var(--r);background:#fff;padding:18px 20px;margin:0 0 1.2em;font-size:.97rem}
+.copybox p:last-child{margin-bottom:0}
+.links-row{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.tbl th[scope=row]{width:30%;text-align:left;vertical-align:top}
+.tight{padding-top:0}

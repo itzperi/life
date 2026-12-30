@@ -21,4 +21,4 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.lifelineplacements.com/sitemap.xml
+Sitemap: https://www.lifelinecrew.in/sitemap.xml

@@ -61,7 +61,9 @@ for (const f of files) {
   if (/\[\[|\]\]|\{\{[A-Z_]+\}\}/.test(html)) fail(u, 'raw token or optional-span marker leaked');
   const banned = (text.match(BANNED) || []);
   if (banned.length) fail(u, 'hype words: ' + [...new Set(banned)].join(', '));
-  if (/security guard/i.test(text) && !/PSARA/.test(text)) fail(u, 'mentions security guards without PSARA caveat');
+  // a link that only quotes the title of the guard-charges answer is not a claim to supply guards
+  const ownText = text.split('How much does a security guard agency charge in Chennai?').join(' ').split('Security guard agency charges').join(' ');
+  if (/security guard/i.test(ownText) && !/PSARA/.test(text)) fail(u, 'mentions security guards without PSARA caveat');
   for (const s of text.split(/(?<=[.?!])\s+/)) { const k = s.trim(); if (k.split(' ').length >= 9) (sentences[k] = sentences[k] || new Set()).add(u); }
   results.push({ u, tl, dl, words, ph, types: types.join('+'), bytes: Buffer.byteLength(html) });
 }
@@ -75,12 +77,28 @@ for (const f of files) { const html = fs.readFileSync(f, 'utf8'); const u = urlO
 for (const r of results) if (r.u !== '/' && r.u !== '/404.html' && !inbound[r.u]) fail(r.u, 'orphan page');
 // home links to every industry and city page
 const home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-for (const r of results) if (/^\/(industries|cities)\/.+\//.test(r.u) && !home.includes(`href="${r.u}"`)) fail(r.u, 'not linked from home');
+for (const r of results) if (/^\/(industries|cities|roles)\/[^/]+\/$/.test(r.u) && !home.includes(`href="${r.u}"`)) fail(r.u, 'not linked from home');
+
+// old domain must not appear anywhere in the output (the Gmail address is fine)
+(function scan(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) scan(p); else if (/\.(html|xml|txt|js|csv)$|htaccess$/.test(f)) { const x = fs.readFileSync(p, 'utf8'); for (const o of C.oldDomains) if (x.includes(o)) { fail(path.relative(DIST, p), 'old domain ' + o); break; } } } })(DIST);
+if (!fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8').includes(`Sitemap: ${C.url}/sitemap.xml`)) fail('robots.txt', 'sitemap line is not on ' + C.url);
+
+// Answer pages are short and written one by one, so the shared request widget is left out of their count. Every other set counts it.
+// Unique text per page inside each page set: share of 5-word runs in <main> that no other page in the set has.
+const MIN_UNIQUE = 60; const sets = { city: /^\/cities\/[^/]+\/$/, role: /^\/roles\/[^/]+\/$/, 'role + place': /^\/(cities|industries)\/[^/]+\/[^/]+\/$/, industry: /^\/industries\/[^/]+\/$/, resource: /^\/resources\/[^/]+\/$/, answer: /^\/answers\/[^/]+\/$/ };
+const uniq = {};
+for (const [name, re] of Object.entries(sets)) {
+  const seen = {}; const sh = {};
+  for (const f of files) { const u = urlOf(f); if (!re.test(u)) continue; const m = (fs.readFileSync(f, 'utf8').match(/<main[^>]*>([\s\S]*)<\/main>/) || [])[1] || ''; const w = (name === 'answer' ? m.replace(/<aside class="cmp"[\s\S]*?<\/aside>/g, ' ') : m).replace(/<(script|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean); const set = new Set(); for (let i = 0; i + 5 <= w.length; i++) set.add(w.slice(i, i + 5).join(' ')); sh[u] = set; for (const k of set) seen[k] = (seen[k] || 0) + 1; }
+  const vals = Object.entries(sh).map(([u, set]) => [u, Math.round([...set].filter((k) => seen[k] === 1).length / set.size * 100)]).sort((a, b) => a[1] - b[1]);
+  uniq[name] = vals; for (const [u, v] of vals) if (v < MIN_UNIQUE) fail(u, `only ${v}% unique text in the ${name} set (minimum ${MIN_UNIQUE}%)`);
+}
 
 const shared = Object.entries(sentences).filter(([, v]) => v.size >= 4 && v.size < results.length - 5).sort((a, b) => b[1].size - a[1].size);
 
 console.log(`Pages checked: ${results.length}  |  Sitemap URLs: ${smUrls.size}`);
 console.table(results.map((r) => ({ url: r.u, title: r.tl, desc: r.dl, words: r.words, placeholders: r.ph, kb: (r.bytes / 1024).toFixed(1), schema: r.types })));
+console.log('\nUnique text, lowest page in each set:'); for (const [n, v] of Object.entries(uniq)) console.log(`  ${n}: ${v.length} pages, lowest ${v[0][1]}% (${v[0][0]}), highest ${v[v.length - 1][1]}%`);
 console.log(`\nSentences repeated on 4+ pages (boilerplate check): ${shared.length}`);
 shared.slice(0, 12).forEach(([s, v]) => console.log(`  [${v.size}] ${s.slice(0, 110)}`));
 console.log(fails.length ? `\nFAILURES (${fails.length}):\n  ` + fails.join('\n  ') : '\nALL CHECKS PASSED');
